@@ -53,3 +53,4 @@ Las tres tarjetas del equipo de BOX Integration Systems tienen el mismo formato 
 - La página está verificada en Google Search Console con la etiqueta `google-site-verification` de `index.html`. No hay que quitarla: si se borra, la verificación deja de valer.
 - `sitemap.xml` lista la página y sus fotos; se envía desde Search Console en «Sitemaps».
 - En `index.html` hay datos estructurados (`application/ld+json`) con las tres empresas: nombre, logo, web oficial, dirección y, en Eurocontainer y Gedesel, teléfono y correo generales. Si cambia algún dato de contacto, hay que cambiarlo también ahí.
+- Sección «Dónde estamos» (`#ubicacion`), encima de los contactos de BOX: mapa de Google incrustado (vista satélite) de las instalaciones de Remolinos, con botones «Cómo llegar» y «Abrir en Google Maps». Las coordenadas (41.8494834, -1.188735) están en esos enlaces, en el mapa y en los datos estructurados.

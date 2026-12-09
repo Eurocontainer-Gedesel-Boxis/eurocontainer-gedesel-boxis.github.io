@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/unidad-eurocontainer.webp">
-<link rel="stylesheet" href="css/styles.css?v=20261209d">
+<link rel="stylesheet" href="css/styles.css?v=20261209e">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -44,6 +44,15 @@
     "addressLocality": "Remolinos",
     "addressRegion": "Zaragoza",
     "addressCountry": "ES"
+   },
+   "location": {
+    "@type": "Place",
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 41.8494834,
+     "longitude": -1.188735
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=41.8494834,-1.188735"
    }
   },
   {
@@ -62,6 +71,15 @@
     "addressLocality": "Remolinos",
     "addressRegion": "Zaragoza",
     "addressCountry": "ES"
+   },
+   "location": {
+    "@type": "Place",
+    "geo": {
+     "@type": "GeoCoordinates",
+     "latitude": 41.8494834,
+     "longitude": -1.188735
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=41.8494834,-1.188735"
    }
   },
   {
@@ -334,6 +352,28 @@
   </div>
 </section>
 
+<!-- ============ UBICACIÓN ============ -->
+<section class="section section--location" id="ubicacion" aria-labelledby="loc-title">
+  <div class="wrap">
+    <div class="location reveal">
+      <div class="location-copy">
+        <p class="eyebrow">BOX Integration Systems · Ubicación</p>
+        <h2 id="loc-title">Dónde <span>estamos.</span></h2>
+        <ul class="location-list">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Instalaciones de Remolinos</strong>Carretera Alagón–Tudela, A-126 km 44,900<br>50637 Remolinos, Zaragoza</span></li>
+        </ul>
+        <div class="location-actions">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.8494834,-1.188735" target="_blank" rel="noopener">Cómo llegar <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=41.8494834,-1.188735" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
+      <div class="location-map">
+        <iframe src="https://maps.google.com/maps?q=41.8494834,-1.188735&amp;hl=es&amp;z=16&amp;t=k&amp;output=embed" title="Mapa de las instalaciones de BOX Integration Systems en Remolinos (Zaragoza)" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ EQUIPO ============ -->
 <section class="section" id="equipo" aria-labelledby="team-title">
   <div class="wrap">
@@ -410,7 +450,7 @@
   </div>
 </footer>
 
-<script src="js/ui.js?v=20261209d" defer></script>
+<script src="js/ui.js?v=20261209e" defer></script>
 <script type="module" src="js/viewer.js"></script>
 </body>
 </html>
