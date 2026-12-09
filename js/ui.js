@@ -337,6 +337,27 @@
     }
   }
 
+  /* ---------- Dónde estamos: al pulsar una sede, el mapa se mueve a ella ---------- */
+  const sedeMap = document.getElementById('sedeMap');
+  const sedeBtns = [...document.querySelectorAll('button[data-sede]')];
+  if (sedeMap && sedeBtns.length) {
+    sedeBtns.forEach((btn) => btn.addEventListener('click', () => {
+      sedeMap.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(btn.dataset.sede) + '&hl=es&z=16&t=k&output=embed';
+      sedeMap.title = 'Mapa: ' + btn.dataset.sedeName;
+      sedeBtns.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.closest('.sede').classList.toggle('is-active', on);
+      });
+      /* En el móvil el mapa queda arriba: se lleva a la vista si no se ve */
+      const r = sedeMap.getBoundingClientRect();
+      const top = (document.querySelector('.site-header') || { offsetHeight: 0 }).offsetHeight;
+      if (r.top < top || r.bottom > window.innerHeight) {
+        sedeMap.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+    }));
+  }
+
   /* ---------- vCard ---------- */
   const team = {
     jose:      { first: 'José Luis', last: 'Herrando',    full: 'José Luis Herrando',  role: 'Director de proyecto',           phone: '+34 659 481 773', email: 'jlherrando@boxis.es', hours: 'Lunes a viernes, 08:30–16:30' },
