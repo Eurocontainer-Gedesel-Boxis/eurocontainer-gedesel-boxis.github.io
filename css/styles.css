@@ -168,7 +168,7 @@ h3{font:800 var(--fs-h3)/1.2 var(--font-head);letter-spacing:-.02em}
     linear-gradient(180deg,#09131b 0%,rgba(9,19,27,.25) var(--fade-top,18%),rgba(9,19,27,.25) var(--fade-bot,78%),#09131b 100%),
     var(--sec-img) var(--sec-pos,center)/var(--sec-size,cover) no-repeat;
 }
-#capacidades{--sec-img:url("../assets/img/fondo-capacidades.webp");--sec-pos:right top;--sec-size:64% auto;--fade-top:0%;--fade-bot:60%}
+#capacidades{--sec-img:url("../assets/img/fondo-capacidades-nave.webp");--sec-pos:right top;--sec-size:64% auto;--fade-top:0%;--fade-bot:60%}
 #galeria{--sec-img:url("../assets/img/fondo-galeria.webp");--sec-pos:center 60%}
 #ubicacion{--sec-img:url("../assets/img/fondo-ubicacion.webp");--sec-pos:center 45%}
 #equipo{--sec-img:url("../assets/img/fondo-equipo.webp");--sec-pos:center 40%}
