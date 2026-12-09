@@ -1,5 +1,6 @@
 /* Interfaz de la página: progreso de scroll, aparición suave, inclinación 3D,
-   navegación activa y descarga de tarjetas de contacto (vCard). */
+   navegación activa, galería (pase de fotos y pantalla completa)
+   y descarga de tarjetas de contacto (vCard). */
 (() => {
   'use strict';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,6 +123,216 @@
       video.addEventListener('webkitbeginfullscreen', swapToHires);
     }
   });
+
+  /* ---------- Galería: pase de fotos de Remolinos y fotos a pantalla completa ---------- */
+  const icon = (id) => '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>';
+  const pad = (v) => String(v).padStart(2, '0');
+  const lb = { open: false };   // estado compartido con el visor a pantalla completa
+  const sliders = [];
+
+  /* Deslizar con el dedo (horizontal); devuelve -1, 1 o 0 */
+  const swipeOn = (el, onSwipe) => {
+    let sx = 0, sy = 0, sid = null;
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; sid = e.pointerId; sx = e.clientX; sy = e.clientY; });
+    el.addEventListener('pointerup', (e) => {
+      if (e.pointerId !== sid) return;
+      sid = null;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { el.dataset.swiped = String(Date.now()); onSwipe(dx < 0 ? 1 : -1); }
+    });
+    el.addEventListener('pointercancel', () => { sid = null; });
+  };
+  const justSwiped = (el) => Date.now() - Number(el.dataset.swiped || 0) < 450;
+
+  /* Pase automático cada 3 s y en bucle; miniaturas dentro de la foto al pasar el ratón */
+  document.querySelectorAll('[data-slider]').forEach((fig) => {
+    const shot = fig.querySelector('.shot');
+    const slides = [...fig.querySelectorAll('.slide')];
+    const n = slides.length;
+    if (!shot || n < 2) return;
+
+    const INTERVAL = 3000;   // pase automático
+    const HOLD = 8000;       // tiempo que se queda una foto elegida a mano antes de seguir
+
+    const badge = document.createElement('span');
+    badge.className = 'slide-count';
+    badge.setAttribute('aria-hidden', 'true');
+    const strip = document.createElement('div');
+    strip.className = 'slider-strip';
+    const thumbs = slides.map((img, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'thumb';
+      b.style.setProperty('--i', i);
+      b.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' de ' + n + ': ' + img.alt);
+      const t = document.createElement('img');
+      t.src = img.dataset.thumb || img.getAttribute('src');
+      t.alt = '';
+      t.width = 320; t.height = 180;
+      t.decoding = 'async';
+      b.appendChild(t);
+      b.addEventListener('click', () => go(i, true));
+      strip.appendChild(b);
+      return b;
+    });
+    shot.append(badge, strip);
+
+    let index = 0, elapsed = 0, duration = INTERVAL, last = 0, raf = 0;
+    let inView = !('IntersectionObserver' in window), hovering = false, keyFocus = false;
+    const running = () => !lb.open && inView && !hovering && !keyFocus && !document.hidden;
+
+    const render = () => {
+      slides.forEach((s, i) => {
+        const on = i === index;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      thumbs.forEach((b, i) => { if (i === index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      badge.innerHTML = '<b>' + pad(index + 1) + '</b> / ' + pad(n);
+    };
+    const go = (i, manual) => {
+      index = (i + n) % n;
+      elapsed = 0;
+      duration = manual ? HOLD : INTERVAL;
+      render();
+    };
+    const tick = (now) => {
+      raf = 0;
+      if (!running()) { last = 0; return; }
+      if (last) elapsed += Math.min(now - last, 100);
+      last = now;
+      if (elapsed >= duration) go(index + 1, false);
+      raf = requestAnimationFrame(tick);
+    };
+    const update = () => {
+      const on = running();
+      if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+      if (!on && raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
+    };
+
+    /* Ratón encima: se detiene mientras se eligen fotos */
+    fig.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; update(); } });
+    fig.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; update(); } });
+
+    /* Teclado: se detiene con el foco dentro y las flechas cambian de foto */
+    const viaKeyboard = (el) => { try { return el.matches(':focus-visible'); } catch (_) { return false; } };
+    fig.addEventListener('focusin', (e) => { keyFocus = viaKeyboard(e.target); update(); });
+    fig.addEventListener('focusout', (e) => { if (!fig.contains(e.relatedTarget)) { keyFocus = false; update(); } });
+    fig.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true); }
+    });
+
+    swipeOn(shot, (dir) => go(index + dir, true));
+    document.addEventListener('visibilitychange', update);
+
+    /* Arranca cuando la foto está en pantalla (y entonces se cargan todas) */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) slides.forEach((s) => { s.loading = 'eager'; });
+        update();
+      }, { threshold: 0 }).observe(fig);
+    }
+
+    render();
+    update();
+    sliders.push({ slides, show: (i) => go(i, true), update });
+  });
+
+  /* Visor a pantalla completa: todas las fotos de la galería (el vídeo tiene el suyo) */
+  if (typeof HTMLDialogElement === 'function') {
+    const items = [];
+    let openViewer = null;
+    document.querySelectorAll('.gallery figure').forEach((fig) => {
+      const shot = fig.querySelector('.shot');
+      if (!shot || fig.querySelector('video')) return;
+      const title = (fig.querySelector('figcaption strong') || {}).textContent || '';
+      const text = (fig.querySelector('figcaption span') || {}).textContent || '';
+      const isSlider = fig.hasAttribute('data-slider');
+      const imgs = [...fig.querySelectorAll(isSlider ? '.slide' : '.shot img')];
+      imgs.forEach((img) => items.push({ img, title, text: isSlider ? img.alt : text, src: img.dataset.full || img.getAttribute('src') }));
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'shot-zoom';
+      btn.setAttribute('aria-label', 'Ver a pantalla completa: ' + title);
+      btn.innerHTML = '<span class="zoom-chip">' + icon('i-expand') + '</span>';
+      btn.addEventListener('click', () => {
+        if (justSwiped(shot)) return;
+        const current = isSlider ? (fig.querySelector('.slide.is-active') || imgs[0]) : imgs[0];
+        if (openViewer) openViewer(items.findIndex((it) => it.img === current), btn);
+      });
+      shot.insertBefore(btn, shot.querySelector('.slide-count, .slider-strip'));
+    });
+
+    if (items.length) {
+      const dlg = document.createElement('dialog');
+      dlg.className = 'lightbox';
+      dlg.setAttribute('aria-label', 'Foto a pantalla completa');
+      dlg.innerHTML =
+        '<div class="lb-inner">' +
+          '<div class="lb-top"><span class="lb-count" aria-live="polite"></span>' +
+          '<button type="button" class="lb-btn lb-close" aria-label="Cerrar">' + icon('i-close') + '</button></div>' +
+          '<div class="lb-stage"><img class="lb-img" alt="" decoding="async">' +
+          '<button type="button" class="lb-btn lb-nav lb-prev" aria-label="Foto anterior">' + icon('i-prev') + '</button>' +
+          '<button type="button" class="lb-btn lb-nav lb-next" aria-label="Foto siguiente">' + icon('i-next') + '</button></div>' +
+          '<p class="lb-cap"><strong></strong><span></span></p>' +
+        '</div>';
+      document.body.appendChild(dlg);
+      const $ = (sel) => dlg.querySelector(sel);
+      const img = $('.lb-img'), count = $('.lb-count'), capT = $('.lb-cap strong'), capS = $('.lb-cap span'), stage = $('.lb-stage');
+      let cur = 0, opener = null;
+      const N = items.length;
+
+      const preload = (i) => { const it = items[(i + N) % N]; const p = new Image(); p.src = it.src; };
+      const show = (i) => {
+        cur = (i + N) % N;
+        const it = items[cur];
+        img.classList.remove('is-in');
+        img.onload = () => img.classList.add('is-in');
+        img.src = it.src;
+        img.alt = it.img.alt;
+        if (img.complete && img.naturalWidth) img.classList.add('is-in');
+        count.innerHTML = '<b>' + pad(cur + 1) + '</b> / ' + pad(N);
+        capT.textContent = it.title;
+        capS.textContent = it.text;
+        preload(cur + 1); preload(cur - 1);
+      };
+      openViewer = (i, from) => {
+        opener = from || null;
+        lb.open = true;
+        sliders.forEach((s) => s.update());
+        document.documentElement.classList.add('lb-lock');
+        show(Math.max(0, i));
+        dlg.showModal();
+        requestAnimationFrame(() => dlg.classList.add('is-shown'));
+        $('.lb-close').focus({ preventScroll: true });
+      };
+      const close = () => { if (dlg.open) dlg.close(); };
+      dlg.addEventListener('close', () => {
+        dlg.classList.remove('is-shown');
+        document.documentElement.classList.remove('lb-lock');
+        lb.open = false;
+        /* Si se cierra en una foto de Remolinos, el pase continúa desde esa foto */
+        const it = items[cur];
+        sliders.forEach((s) => { const k = s.slides.indexOf(it.img); if (k >= 0) s.show(k); s.update(); });
+        if (opener) opener.focus({ preventScroll: true });
+      });
+      $('.lb-close').addEventListener('click', close);
+      $('.lb-prev').addEventListener('click', () => show(cur - 1));
+      $('.lb-next').addEventListener('click', () => show(cur + 1));
+      dlg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+      });
+      /* Pulsar fuera de la foto cierra */
+      dlg.addEventListener('click', (e) => {
+        if (justSwiped(stage)) return;
+        if (e.target === dlg || e.target === stage || e.target.classList.contains('lb-inner') || e.target.classList.contains('lb-top')) close();
+      });
+      swipeOn(stage, (dir) => { if (!window.visualViewport || window.visualViewport.scale <= 1.01) show(cur + dir); });
+    }
+  }
 
   /* ---------- vCard ---------- */
   const team = {
