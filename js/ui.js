@@ -345,7 +345,7 @@
       sedeMap.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(btn.dataset.sede) + '&hl=es&z=16&t=k&output=embed';
       sedeMap.title = 'Mapa: ' + btn.dataset.sedeName;
       sedeBtns.forEach((b) => {
-        const on = b === btn;
+        const on = b.dataset.sede === btn.dataset.sede;   /* Remolinos aparece en Eurocontainer y en BOX */
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.closest('.sede').classList.toggle('is-active', on);
       });
