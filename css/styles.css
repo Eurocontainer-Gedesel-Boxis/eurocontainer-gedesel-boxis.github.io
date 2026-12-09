@@ -435,7 +435,7 @@ html.lb-lock{overflow:hidden}
 
 /* ---------- Dónde estamos: sedes de las tres empresas y mapa ---------- */
 .section--location{padding-bottom:0}
-.location{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"copy map" "list map";gap:0 clamp(28px,4vw,64px);align-items:start}
+.location{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;grid-template-areas:"copy map" "list map";gap:0 clamp(28px,4vw,64px);align-items:start}
 .location-copy{grid-area:copy;margin-bottom:22px}
 .location-hint{margin-top:12px;color:var(--muted);font-size:var(--fs-small)}
 .location-map{grid-area:map;position:sticky;top:calc(var(--header-h) + 24px);aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--r);background:#0c1822;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -469,11 +469,15 @@ button.sede-select{cursor:pointer}
 .sede-route{display:inline-flex;align-items:center;gap:6px;align-self:start;padding:6px 0;color:var(--blue-soft);font-size:var(--fs-small);font-weight:600;white-space:nowrap;text-decoration:none}
 .sede-route:hover{color:#fff}
 @media (max-width:980px){
-  .location{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "map" "list"}
+  .location{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"copy" "map" "list"}
   .location-map{position:relative;top:auto;margin-bottom:16px}
 }
 @media (max-width:520px){
   .location-map{aspect-ratio:1/1}
+  .sede-group>summary{flex-wrap:wrap;row-gap:2px}
+  .sede-group-name{white-space:nowrap}
+  .sede-group .sg-chev{order:2}
+  .sede-group-count{order:3;flex-basis:100%;padding-left:18px}
   .sede{grid-template-columns:minmax(0,1fr);padding:12px 14px}
   .sede-route{padding:2px 0}
 }
