@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/unidad-eurocontainer.webp">
-<link rel="stylesheet" href="css/styles.css?v=20261209e">
+<link rel="stylesheet" href="css/styles.css?v=20261209f">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -154,9 +154,12 @@
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="#inicio" aria-label="BOX Integration Systems, inicio">
-      <img src="assets/logos/boxis-color.png" alt="BOX Integration Systems" width="1468" height="511">
-      <span class="brand-tag">Diseño · Fabricación<br>Integración industrial</span>
+    <a class="brand" href="#inicio" aria-label="Eurocontainer, E=Gedesel y BOX Integration Systems: ir al inicio">
+      <img class="brand-logo brand-logo--euro" src="assets/logos/eurocontainer-color.png" alt="" width="960" height="178">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <img class="brand-logo brand-logo--gedesel" src="assets/logos/gedesel-color.png" alt="" width="1102" height="253">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <img class="brand-logo brand-logo--boxis" src="assets/logos/boxis-color.png" alt="" width="1468" height="511">
     </a>
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="#capacidades">Capacidades</a>
@@ -441,16 +444,25 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>BOX Integration Systems · Eurocontainer · E=Gedesel</span>
-    <nav aria-label="Webs corporativas">
-      <a href="https://boxis.es/" target="_blank" rel="noopener">BOXIS <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="https://eurocontainer.es/" target="_blank" rel="noopener">Eurocontainer <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="https://gedesel.net/" target="_blank" rel="noopener">E=Gedesel <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <nav class="footer-brands" aria-label="Webs oficiales">
+      <a class="footer-brand" href="https://eurocontainer.es/" target="_blank" rel="noopener" aria-label="Web oficial de Eurocontainer: eurocontainer.es (se abre en otra pestaña)">
+        <img class="footer-logo footer-logo--euro" src="assets/logos/eurocontainer-color.png" alt="" width="960" height="178" loading="lazy">
+        <span class="footer-link">eurocontainer.es <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="footer-brand" href="https://gedesel.net/" target="_blank" rel="noopener" aria-label="Web oficial de E=Gedesel: gedesel.net (se abre en otra pestaña)">
+        <img class="footer-logo footer-logo--gedesel" src="assets/logos/gedesel-color.png" alt="" width="1102" height="253" loading="lazy">
+        <span class="footer-link">gedesel.net <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="footer-brand" href="https://boxis.es/" target="_blank" rel="noopener" aria-label="Web oficial de BOX Integration Systems: boxis.es (se abre en otra pestaña)">
+        <img class="footer-logo footer-logo--boxis" src="assets/logos/boxis-color.png" alt="" width="1468" height="511" loading="lazy">
+        <span class="footer-link">boxis.es <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
     </nav>
+    <p class="footer-note">Eurocontainer · E=Gedesel · BOX Integration Systems</p>
   </div>
 </footer>
 
-<script src="js/ui.js?v=20261209e" defer></script>
+<script src="js/ui.js?v=20261209f" defer></script>
 <script type="module" src="js/viewer.js"></script>
 </body>
 </html>
