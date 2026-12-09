@@ -1,15 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
-  <linearGradient id="ge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f26b1d"/><stop offset="1" stop-color="#d42f1f"/></linearGradient>
-  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8e61e"/><stop offset="1" stop-color="#7fc400"/></linearGradient>
-  <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb3e8"/><stop offset="1" stop-color="#0b4a72"/></linearGradient>
-  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-    <rect width="64" height="64" fill="#000"/>
-    <polygon points="32.00,3.40 56.77,17.70 56.77,46.30 32.00,60.60 7.23,46.30 7.23,17.70" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M32.00,32.00 L4.98,16.40 M32.00,32.00 L59.02,16.40 M32.00,32.00 L32.00,63.20" stroke="#000" stroke-width="3.6" stroke-linecap="round"/>
-  </mask></defs>
-  <g mask="url(#m)">
-    <polygon points="4.98,16.40 32.00,32.00 32.00,63.20 4.98,47.60" fill="url(#ge)"/>
-    <polygon points="32.00,0.80 59.02,16.40 32.00,32.00 4.98,16.40" fill="url(#gg)"/>
-    <polygon points="32.00,32.00 59.02,16.40 59.02,47.60 32.00,63.20" fill="url(#gb)"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7.20 8.85 92.30 92.30">
+<defs>
+<linearGradient id="side" x1="0" y1="34.50" x2="0" y2="75.50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#28b2e8"/><stop offset=".55" stop-color="#1983b6"/><stop offset="1" stop-color="#0f4f76"/></linearGradient>
+<linearGradient id="topf" x1="9.49" y1="0" x2="80.51" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ec3ee"/><stop offset=".5" stop-color="#78cff2"/><stop offset="1" stop-color="#63c5ee"/></linearGradient>
+<linearGradient id="botf" x1="0" y1="75.50" x2="0" y2="96.00" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0e4a70"/><stop offset="1" stop-color="#093a5b"/></linearGradient>
+<linearGradient id="lid" x1="19.69" y1="25.78" x2="70.31" y2="55.00" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#dde3e8"/><stop offset=".55" stop-color="#b4bec8"/><stop offset="1" stop-color="#8f9ba7"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="40.39" x2="0" y2="84.22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1b3a56"/><stop offset="1" stop-color="#11263a"/></linearGradient>
+<linearGradient id="rf" x1="0" y1="40.39" x2="0" y2="84.22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0f2234"/><stop offset="1" stop-color="#091521"/></linearGradient>
+<linearGradient id="ge" x1="2.70" y1="0" x2="25.20" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93d900"/><stop offset=".2" stop-color="#8fd600"/><stop offset=".42" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="ar" x1="34.42" y1="0" x2="95.50" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9261c"/><stop offset=".45" stop-color="#e0401c"/><stop offset="1" stop-color="#f7801f"/></linearGradient>
+<linearGradient id="arh" x1="34.42" y1="0" x2="95.50" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ec5a40" stop-opacity=".9"/><stop offset="1" stop-color="#ffb066" stop-opacity=".95"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+</defs>
+<g stroke-linejoin="round">
+ <polygon points="19.69,40.39 45.00,55.00 45.00,84.22 19.69,69.61" fill="url(#lf)" stroke="url(#lf)" stroke-width=".8"/>
+ <polygon points="45.00,55.00 70.31,40.39 70.31,69.61 45.00,84.22" fill="url(#rf)" stroke="url(#rf)" stroke-width=".8"/>
+ <polygon points="19.69,40.39 45.00,25.78 70.31,40.39 45.00,55.00" fill="url(#lid)" stroke="url(#lid)" stroke-width=".6"/>
+ <path d="M19.69,40.39 L45.00,55.00 L70.31,40.39" fill="none" stroke="#f4f7f9" stroke-opacity=".85" stroke-width=".55"/>
+ <path d="M45.00,55.00 L45.00,84.22" fill="none" stroke="#3a5d7c" stroke-opacity=".9" stroke-width=".6"/>
+</g>
+<path transform="matrix(0.86603,0.5,0,1,19.693,40.389)" d="M2.700,21.327 V9.736 A6.136,6.136 0 0 1 8.836,3.600 H17.700 V7.520 H9.007 V10.930 H17.018 V13.998 H9.007 V17.407 H17.700 V21.327 Z M19.234,7.691 H25.200 V10.930 H19.234 Z M19.234,13.998 H25.200 V17.236 H19.234 Z" fill="url(#ge)"/>
+<polygon points="45.00,25.78 70.31,40.39 70.31,69.61 45.00,84.22 19.69,69.61 19.69,40.39" fill="none" stroke="#050c13" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round"/>
+<g stroke-linejoin="round">
+ <polygon points="9.49,75.50 9.49,34.50 19.69,40.39 19.69,69.61" fill="url(#side)" stroke="url(#side)" stroke-width=".5"/>
+ <polygon points="80.51,34.50 80.51,75.50 70.31,69.61 70.31,40.39" fill="url(#side)" stroke="url(#side)" stroke-width=".5"/>
+ <polygon points="9.49,75.50 19.69,69.61 39.87,81.26 29.67,87.15" fill="url(#botf)" stroke="url(#botf)" stroke-width=".5"/>
+ <polygon points="80.51,75.50 45.00,96.00 31.92,88.45 42.12,82.56 45.00,84.22 70.31,69.61" fill="url(#botf)" stroke="url(#botf)" stroke-width=".5"/>
+ <polygon points="9.49,34.50 45.00,14.00 58.08,21.55 47.88,27.44 45.00,25.78 19.69,40.39" fill="url(#topf)" stroke="url(#topf)" stroke-width=".5"/>
+ <polygon points="60.33,22.85 80.51,34.50 70.31,40.39 50.13,28.74" fill="url(#topf)" stroke="url(#topf)" stroke-width=".5"/>
+</g>
+<polygon points="36.22,71.17 45.00,76.24 82.44,54.63 79.62,49.73 95.50,51.24 88.87,65.75 86.04,60.86 45.00,84.56 32.62,77.41" fill="#04090f" opacity=".55" filter="url(#sh)" transform="translate(.9,1.6)"/>
+<polygon points="36.22,71.17 45.00,76.24 82.44,54.63 79.62,49.73 95.50,51.24 88.87,65.75 86.04,60.86 45.00,84.56 32.62,77.41" fill="url(#ar)" stroke="#08121b" stroke-width="1.5" stroke-linejoin="miter" paint-order="stroke"/>
+<polygon points="36.22,71.17 45.00,76.24 45.00,78.08 35.42,72.56" fill="url(#arh)" opacity=".55"/>
+<polygon points="45.00,76.24 82.44,54.63 83.24,56.01 45.00,78.08" fill="url(#arh)" opacity=".55"/>
 </svg>
