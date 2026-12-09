@@ -48,3 +48,8 @@ Las tres tarjetas del equipo de BOX Integration Systems tienen el mismo formato 
 ## Galería
 - **Pase de fotos de Remolinos:** la foto de «Instalaciones en Remolinos» cambia sola cada 3 segundos y en bucle, empezando por la vista aérea. Con el ratón encima se detiene y se despliegan dentro de la foto las miniaturas para elegir cualquiera (la elegida se queda 8 segundos antes de seguir). En el móvil se desliza con el dedo. Para añadir o quitar fotos basta con añadir o quitar `<img class="slide">` en `index.html` (con `data-thumb` y, si hay versión grande, `data-full`). Los tiempos están en `js/ui.js` (`INTERVAL` y `HOLD`).
 - **Pantalla completa:** al pulsar cualquier foto de la galería (Unidad Eurocontainer, Depósito en planta y las de Remolinos) se abre a pantalla completa, con flechas para pasar entre todas, deslizamiento en el móvil y cierre con la X, con Esc o pulsando fuera de la foto. Las fotos de Remolinos usan su versión `-full` (2560 px) en este visor.
+
+## Google (Search Console)
+- La página está verificada en Google Search Console con la etiqueta `google-site-verification` de `index.html`. No hay que quitarla: si se borra, la verificación deja de valer.
+- `sitemap.xml` lista la página y sus fotos; se envía desde Search Console en «Sitemaps».
+- En `index.html` hay datos estructurados (`application/ld+json`) con las tres empresas: nombre, logo, web oficial, dirección y, en Eurocontainer y Gedesel, teléfono y correo generales. Si cambia algún dato de contacto, hay que cambiarlo también ahí.
