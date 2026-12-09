@@ -257,8 +257,11 @@
       btn.className = 'shot-zoom';
       btn.setAttribute('aria-label', 'Ver a pantalla completa: ' + title);
       btn.innerHTML = '<span class="zoom-chip">' + icon('i-expand') + '</span>';
-      btn.addEventListener('click', () => {
-        if (justSwiped(shot)) return;
+      /* El clic se recoge en toda la foto (no solo en el botón): con la inclinación 3D
+         de las tarjetas, la imagen puede quedar por delante del botón al pasar el ratón */
+      shot.classList.add('is-zoomable');
+      shot.addEventListener('click', (e) => {
+        if (e.target.closest('.slider-strip') || justSwiped(shot)) return;
         const current = isSlider ? (fig.querySelector('.slide.is-active') || imgs[0]) : imgs[0];
         if (openViewer) openViewer(items.findIndex((it) => it.img === current), btn);
       });
