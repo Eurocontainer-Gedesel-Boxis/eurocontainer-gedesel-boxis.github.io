@@ -200,15 +200,18 @@ h3{font:800 var(--fs-h3)/1.2 var(--font-head);letter-spacing:-.02em}
 .contact-rows a .nw{white-space:nowrap}
 .contact-rows a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 /* Desplegable «Otras sedes» en las tarjetas de Eurocontainer y E=Gedesel */
-.contact-rows>div.sede-row{position:relative}
-.sedes-more summary{position:absolute;top:10px;right:0;display:inline-flex;align-items:center;gap:6px;padding:3px 8px 3px 11px;border:1px solid var(--line-2);border-radius:999px;background:rgba(220,238,245,.05);color:var(--accent);font-size:var(--fs-label);font-weight:700;letter-spacing:.03em;line-height:1.5;cursor:pointer;list-style:none;user-select:none;transition:background .2s,border-color .2s}
+/* La última fila ocupa el alto sobrante: las tres tarjetas terminan alineadas aunque una tenga el botón */
+.contact-rows{display:flex;flex-direction:column}
+.contact-rows>div:last-child{flex:1}
+.sedes-more{position:relative;margin-top:12px}
+.sedes-more summary{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 14px;border:1px solid var(--line-2);border-radius:999px;background:rgba(220,238,245,.05);color:var(--accent);font-size:var(--fs-label);font-weight:700;letter-spacing:.03em;line-height:1.5;cursor:pointer;list-style:none;user-select:none;transition:background .2s,border-color .2s}
 .sedes-more summary::-webkit-details-marker{display:none}
 .sedes-more summary:hover{border-color:var(--accent);background:rgba(220,238,245,.09)}
 .sedes-more .sm-chev{width:14px;height:14px;transform:rotate(90deg);transition:transform .25s var(--ease)}
 .sedes-more[open] .sm-chev{transform:rotate(-90deg)}
 .sedes-more .sm-open,.sedes-more[open] .sm-closed{display:none}
 .sedes-more[open] .sm-open{display:inline}
-.sedes-pop{position:absolute;z-index:20;left:-14px;right:-14px;top:calc(100% - 8px);display:grid;gap:2px;margin:0;padding:8px;list-style:none;background:#0e1d28;border:1px solid var(--line-2);border-top:2px solid var(--accent);border-radius:var(--r);box-shadow:0 26px 60px rgba(0,0,0,.55);animation:sedes-in .22s var(--ease)}
+.sedes-pop{position:absolute;z-index:20;left:-14px;right:-14px;top:calc(100% + 8px);display:grid;gap:2px;margin:0;padding:8px;list-style:none;background:#0e1d28;border:1px solid var(--line-2);border-top:2px solid var(--accent);border-radius:var(--r);box-shadow:0 26px 60px rgba(0,0,0,.55);animation:sedes-in .22s var(--ease)}
 @keyframes sedes-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .sedes-pop li>a,.sedes-pop li>div{display:grid;gap:1px;padding:9px 10px;border-radius:6px;line-height:1.45}
 .contact-rows .sedes-pop a{overflow-wrap:normal}
