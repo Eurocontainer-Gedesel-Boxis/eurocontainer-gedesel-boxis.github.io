@@ -358,6 +358,21 @@
     }));
   }
 
+  /* ---------- «Otras sedes»: se cierra al pulsar fuera o con Esc, y solo una abierta ---------- */
+  const sedesMore = [...document.querySelectorAll('.sedes-more')];
+  if (sedesMore.length) {
+    sedesMore.forEach((d) => d.addEventListener('toggle', () => {
+      if (d.open) sedesMore.forEach((o) => { if (o !== d) o.open = false; });
+    }));
+    document.addEventListener('click', (e) => {
+      sedesMore.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      sedesMore.forEach((d) => { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+    });
+  }
+
   /* ---------- vCard ---------- */
   const team = {
     jose:      { first: 'José Luis', last: 'Herrando',    full: 'José Luis Herrando',  role: 'Director de proyecto',           phone: '+34 659 481 773', email: 'jlherrando@boxis.es', hours: 'Lunes a viernes, 08:30–16:30' },
