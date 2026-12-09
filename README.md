@@ -9,12 +9,13 @@ Página de presentación para feria. Sitio estático (sin servidor, sin compilac
 ```
 index.html            Contenido de la página
 css/styles.css        Estilos (una sola hoja, sin parches superpuestos)
-js/ui.js              Interfaz: aparición al hacer scroll, inclinación 3D de tarjetas, navegación, vCards
+js/ui.js              Interfaz: aparición al hacer scroll, inclinación 3D de tarjetas, navegación, pase de fotos de Remolinos, vCards
 js/viewer.js          Visor 3D de la unidad (three.js)
 js/free-orbit.js      Controlador de cámara con órbita libre de 360° en todas las direcciones
 assets/3d/            Modelo GLB propio (boxis-modelo.glb) y logotipo de Eurocontainer para la chapa
 assets/logos/         Logotipos de BOX, Eurocontainer y E=Gedesel: `*-color.png` (a color, para fondo oscuro) y `*-original.png` (colores tal cual, para fondo claro)
-assets/img/           Fotografías de la unidad, del belly tank y vista aérea de las instalaciones de Remolinos
+assets/img/           Fotografías de la unidad y del belly tank
+assets/img/remolinos/ Pase de fotos de Remolinos: vista aérea (01, la principal) y ampliaciones (02 a 06), con miniatura `-mini` y versión grande `-full`
 assets/video/         Vídeo del montaje del contenedor y del belly tank (H.264, con audio): versión ligera 848×478 para la vista normal, versión 4K nativa 3840×2160 (archivo original del propietario del sitio) para pantalla completa, y el póster
 vendor/three/         three.js (r188dev) incluido en local (la página funciona sin CDN ni conexión a otros servidores)
 ```
@@ -43,3 +44,7 @@ Cuatro elementos en una fila (unidad, belly tank, vídeo del montaje, instalacio
 
 ## Contactos
 Las tres tarjetas del equipo de BOX Integration Systems tienen el mismo formato (teléfono, correo, horario y sede), descargan su vCard desde `js/ui.js` (objeto `team`) y abren el correo con `mailto:`.
+
+## Galería
+- **Pase de fotos de Remolinos:** la foto de «Instalaciones en Remolinos» cambia sola cada 3 segundos y en bucle, empezando por la vista aérea. Con el ratón encima se detiene y se despliegan dentro de la foto las miniaturas para elegir cualquiera (la elegida se queda 8 segundos antes de seguir). En el móvil se desliza con el dedo. Para añadir o quitar fotos basta con añadir o quitar `<img class="slide">` en `index.html` (con `data-thumb` y, si hay versión grande, `data-full`). Los tiempos están en `js/ui.js` (`INTERVAL` y `HOLD`).
+- **Pantalla completa:** al pulsar cualquier foto de la galería (Unidad Eurocontainer, Depósito en planta y las de Remolinos) se abre a pantalla completa, con flechas para pasar entre todas, deslizamiento en el móvil y cierre con la X, con Esc o pulsando fuera de la foto. Las fotos de Remolinos usan su versión `-full` (2560 px) en este visor.

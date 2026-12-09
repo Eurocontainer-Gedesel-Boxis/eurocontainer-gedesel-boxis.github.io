@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/unidad-eurocontainer.webp">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=20261209b">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -43,6 +43,10 @@
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -233,10 +237,18 @@
         </div>
         <figcaption><strong>Del acero a la energía</strong><span>Montaje paso a paso del contenedor y del belly tank con todas sus integraciones.</span></figcaption>
       </figure>
-      <figure data-tilt>
-        <div class="shot"><img src="assets/img/instalaciones-remolinos.webp" alt="Vista aérea de las instalaciones de Eurocontainer en Remolinos, con la nave y la campa de contenedores" width="1280" height="960" loading="lazy"></div>
-        <figcaption><strong>Instalaciones en Remolinos</strong><span>Vista aérea de la nave y de la campa, en continua ampliación.</span></figcaption>
+      <figure class="gallery-slider" data-slider role="region" aria-roledescription="carrusel" aria-label="Fotos de las instalaciones en Remolinos y de sus ampliaciones">
+        <div class="shot shot--slider">
+          <img class="slide is-active" src="assets/img/remolinos/remolinos-01-vista-aerea.webp" data-thumb="assets/img/remolinos/remolinos-01-vista-aerea-mini.webp" alt="Vista aérea de las instalaciones de Eurocontainer en Remolinos, con la nave y la campa de contenedores" width="1100" height="619" loading="lazy" decoding="async">
+          <img class="slide" src="assets/img/remolinos/remolinos-02-nave.webp" data-thumb="assets/img/remolinos/remolinos-02-nave-mini.webp" data-full="assets/img/remolinos/remolinos-02-nave-full.webp" alt="Fachada de la nave de Eurocontainer con sus puertas numeradas y la campa delante" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="slide" src="assets/img/remolinos/remolinos-03-carpa.webp" data-thumb="assets/img/remolinos/remolinos-03-carpa-mini.webp" data-full="assets/img/remolinos/remolinos-03-carpa-full.webp" alt="Carpa de estructura metálica junto a la nave, con depósitos y contenedores en la campa" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="slide" src="assets/img/remolinos/remolinos-04-marquesina.webp" data-thumb="assets/img/remolinos/remolinos-04-marquesina-mini.webp" data-full="assets/img/remolinos/remolinos-04-marquesina-full.webp" alt="Marquesina cubierta junto a la nave 1, con contenedores verdes y una carretilla elevadora" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="slide" src="assets/img/remolinos/remolinos-05-oficinas.webp" data-thumb="assets/img/remolinos/remolinos-05-oficinas-mini.webp" data-full="assets/img/remolinos/remolinos-05-oficinas-full.webp" alt="Módulos de oficinas de dos alturas con escalera exterior" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="slide" src="assets/img/remolinos/remolinos-06-explanada.webp" data-thumb="assets/img/remolinos/remolinos-06-explanada-mini.webp" data-full="assets/img/remolinos/remolinos-06-explanada-full.webp" alt="Explanada de hormigón con carpa, contenedores y grupos electrógenos" width="1600" height="900" loading="lazy" decoding="async">
+        </div>
+        <figcaption><strong>Instalaciones en Remolinos</strong><span>Vista aérea de la nave y de la campa, y ampliaciones que se han ido realizando.</span></figcaption>
       </figure>
+    </div>
   </div>
 </section>
 
@@ -316,7 +328,7 @@
   </div>
 </footer>
 
-<script src="js/ui.js" defer></script>
+<script src="js/ui.js?v=20261209b" defer></script>
 <script type="module" src="js/viewer.js"></script>
 </body>
 </html>
