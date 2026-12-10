@@ -480,7 +480,9 @@
   const team = {
     jose:      { first: 'José Luis', last: 'Herrando',    full: 'José Luis Herrando',  role: 'Director de proyecto',           phone: '+34 659 481 773', email: 'jlherrando@boxis.es', hours: 'Lunes a viernes, 08:30–16:30' },
     alejandro: { first: 'Alejandro', last: 'Ballestín',   full: 'Alejandro Ballestín', role: 'Director de proyecto',           phone: '+34 683 223 203', email: 'aballestin@boxis.es', hours: 'Lunes a viernes, 08:30–16:30' },
-    ruben:     { first: 'Rubén',     last: 'Ruiz Cañón',  full: 'Rubén Ruiz Cañón',    role: 'Delineante eléctrico y calidad', phone: '+34 659 341 288', email: 'rruiz@boxis.es',      hours: 'Lunes a viernes, 08:00–16:00' }
+    ruben:     { first: 'Rubén',     last: 'Ruiz Cañón',  full: 'Rubén Ruiz Cañón',    role: 'Delineante de diseño eléctrico y técnico de calidad', phone: '+34 659 341 288', email: 'rruiz@boxis.es',    hours: 'Lunes a viernes, 08:00–16:00' },
+    elias:     { first: 'Elias',     last: 'El Gharib',   full: 'Elias El Gharib',     role: 'Delineante de diseño eléctrico y técnico de calidad', phone: '+34 686 672 707', email: 'egharib@boxis.es',  hours: 'Lunes a viernes, 08:00–16:00' },
+    daniel:    { first: 'Daniel',    last: 'Errasti',     full: 'Daniel Errasti',      role: 'Delineante de diseño mecánico',                       phone: '+34 636 349 090', email: 'derrasti@boxis.es', hours: 'Lunes a viernes, 08:00–16:00' }
   };
   const esc = (v) => String(v || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
 
