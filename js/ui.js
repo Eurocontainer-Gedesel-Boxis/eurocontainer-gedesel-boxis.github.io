@@ -1,5 +1,5 @@
 /* Interfaz de la página: progreso de scroll, aparición suave, inclinación 3D,
-   navegación activa, galería (pase de fotos y pantalla completa)
+   navegación activa, galería (pase de fotos, selector de vídeos y pantalla completa)
    y descarga de tarjetas de contacto (vCard). */
 (() => {
   'use strict';
@@ -84,45 +84,6 @@
       el.addEventListener('pointerleave', () => { state.active = false; state.tx = 0; state.ty = 0; kick(); });
     });
   }
-
-  /* ---------- Vídeo del montaje: botón de reproducción sobre el póster ---------- */
-  document.querySelectorAll('.shot--video').forEach((box) => {
-    const video = box.querySelector('video');
-    if (!video) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'video-play';
-    btn.setAttribute('aria-label', 'Reproducir el vídeo del montaje');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4A.6.6 0 0 0 8 5.6Z" fill="currentColor"/></svg>';
-    video.removeAttribute('controls');
-    box.appendChild(btn);
-    const start = () => { video.setAttribute('controls', ''); box.classList.add('is-started'); };
-    btn.addEventListener('click', () => { start(); const p = video.play(); if (p && p.catch) p.catch(() => {}); video.focus({ preventScroll: true }); });
-    video.addEventListener('play', start);
-
-    /* Al pasar a pantalla completa se carga la versión 4K (3840×2160), conservando el punto de reproducción */
-    const hires = video.dataset.hires;
-    if (hires) {
-      const saveData = !!(navigator.connection && navigator.connection.saveData);
-      let hiLoaded = false;
-      const swapToHires = () => {
-        if (hiLoaded || saveData) return;
-        hiLoaded = true;
-        const t = video.currentTime, playing = !video.paused;
-        video.removeAttribute('poster');
-        video.src = hires;
-        video.addEventListener('loadedmetadata', () => {
-          try { video.currentTime = t; } catch (_) { /* sin punto de reproducción */ }
-          if (playing) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
-        }, { once: true });
-        video.load();
-      };
-      const onFullscreen = () => { if ((document.fullscreenElement || document.webkitFullscreenElement) === video) swapToHires(); };
-      document.addEventListener('fullscreenchange', onFullscreen);
-      document.addEventListener('webkitfullscreenchange', onFullscreen);
-      video.addEventListener('webkitbeginfullscreen', swapToHires);
-    }
-  });
 
   /* ---------- Galería: pase de fotos de Remolinos y fotos a pantalla completa ---------- */
   const icon = (id) => '<svg class="ico" aria-hidden="true"><use href="#' + id + '"/></svg>';
@@ -238,6 +199,148 @@
     render();
     update();
     sliders.push({ slides, show: (i) => go(i, true), update });
+  });
+
+  /* ---------- Vídeos del montaje: botón de reproducción sobre el póster y selector
+     con el mismo contador y las mismas miniaturas que el pase de fotos ---------- */
+  document.querySelectorAll('.shot--video').forEach((box) => {
+    const videos = [...box.querySelectorAll('video')];
+    if (!videos.length) return;
+    const fig = box.closest('figure');
+    const n = videos.length;
+    let index = Math.max(0, videos.findIndex((v) => v.classList.contains('is-active')));
+    const started = new Set();
+    const active = () => videos[index];
+    const titleOf = (v) => v.dataset.title || v.getAttribute('aria-label') || '';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'video-play';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4A.6.6 0 0 0 8 5.6Z" fill="currentColor"/></svg>';
+    videos.forEach((v) => v.removeAttribute('controls'));
+    box.appendChild(btn);
+
+    const syncState = () => {
+      const v = active();
+      box.classList.toggle('is-started', started.has(v));
+      box.classList.toggle('is-playing', !v.paused && !v.ended);
+    };
+    const markStarted = (v) => { started.add(v); v.setAttribute('controls', ''); syncState(); };
+    btn.addEventListener('click', () => {
+      const v = active();
+      markStarted(v);
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+      v.focus({ preventScroll: true });
+    });
+
+    videos.forEach((v) => {
+      v.addEventListener('play', () => { if (v !== active()) { v.pause(); return; } markStarted(v); });
+      v.addEventListener('pause', syncState);
+      v.addEventListener('ended', syncState);
+
+      /* Al pasar a pantalla completa se carga la versión 4K, conservando el punto de reproducción */
+      const hires = v.dataset.hires;
+      if (!hires) return;
+      const saveData = !!(navigator.connection && navigator.connection.saveData);
+      let hiLoaded = false;
+      const swapToHires = () => {
+        if (hiLoaded || saveData) return;
+        hiLoaded = true;
+        const t = v.currentTime, playing = !v.paused;
+        v.removeAttribute('poster');
+        v.src = hires;
+        v.addEventListener('loadedmetadata', () => {
+          try { v.currentTime = t; } catch (_) { /* sin punto de reproducción */ }
+          if (playing) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        }, { once: true });
+        v.load();
+      };
+      const onFullscreen = () => { if ((document.fullscreenElement || document.webkitFullscreenElement) === v) swapToHires(); };
+      document.addEventListener('fullscreenchange', onFullscreen);
+      document.addEventListener('webkitfullscreenchange', onFullscreen);
+      v.addEventListener('webkitbeginfullscreen', swapToHires);
+    });
+
+    if (n < 2) {
+      btn.setAttribute('aria-label', 'Reproducir el vídeo: ' + titleOf(videos[0]));
+      return;
+    }
+
+    /* Selector: contador arriba a la derecha y miniaturas dentro del vídeo, como en las fotos */
+    box.classList.add('is-multi');
+    const badge = document.createElement('span');
+    badge.className = 'slide-count';
+    badge.setAttribute('aria-hidden', 'true');
+    const strip = document.createElement('div');
+    strip.className = 'slider-strip';
+    const thumbs = videos.map((v, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'thumb thumb--video';
+      b.style.setProperty('--i', i);
+      b.setAttribute('aria-label', 'Ver vídeo ' + (i + 1) + ' de ' + n + ': ' + titleOf(v));
+      const t = document.createElement('img');
+      t.src = v.dataset.thumb || v.getAttribute('poster') || '';
+      t.alt = '';
+      t.width = 320; t.height = 180;
+      t.decoding = 'async';
+      b.appendChild(t);
+      b.insertAdjacentHTML('beforeend', '<svg class="thumb-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4A.6.6 0 0 0 8 5.6Z" fill="currentColor"/></svg>');
+      b.addEventListener('click', () => go(i));
+      strip.appendChild(b);
+      return b;
+    });
+    box.append(badge, strip);
+
+    const capT = fig && fig.querySelector('figcaption strong');
+    const capS = fig && fig.querySelector('figcaption span');
+    const render = () => {
+      videos.forEach((v, i) => {
+        const on = i === index;
+        v.classList.toggle('is-active', on);
+        v.setAttribute('aria-hidden', on ? 'false' : 'true');
+        v.inert = !on;
+      });
+      thumbs.forEach((b, i) => { if (i === index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      badge.innerHTML = '<b>' + pad(index + 1) + '</b> / ' + pad(n);
+      const v = active();
+      if (v.preload === 'none') v.preload = 'metadata';
+      btn.setAttribute('aria-label', 'Reproducir el vídeo: ' + titleOf(v));
+      if (capT && v.dataset.title) capT.textContent = v.dataset.title;
+      if (capS && v.dataset.text) capS.textContent = v.dataset.text;
+      syncState();
+    };
+    const go = (i) => {
+      const prev = active();
+      index = (i + n) % n;
+      if (prev !== active() && !prev.paused) prev.pause();
+      render();
+    };
+
+    /* Teclado: flechas para cambiar de vídeo (dentro del reproductor las flechas avanzan y retroceden) */
+    fig.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'VIDEO') return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+    });
+
+    /* Dedo: deslizar cambia de vídeo con el vídeo parado, salvo sobre la barra de controles */
+    let sx = 0, sy = 0, sid = null;
+    box.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || box.classList.contains('is-playing')) return;
+      const r = box.getBoundingClientRect();
+      if (started.has(active()) && e.clientY > r.bottom - r.height * 0.3) return;
+      sid = e.pointerId; sx = e.clientX; sy = e.clientY;
+    });
+    box.addEventListener('pointerup', (e) => {
+      if (e.pointerId !== sid) return;
+      sid = null;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) go(index + (dx < 0 ? 1 : -1));
+    });
+    box.addEventListener('pointercancel', () => { sid = null; });
+
+    render();
   });
 
   /* Visor a pantalla completa: todas las fotos de la galería (el vídeo tiene el suyo) */
