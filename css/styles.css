@@ -253,6 +253,11 @@ h3{font:800 var(--fs-h3)/1.2 var(--font-head);letter-spacing:-.02em}
 .video-play svg{width:28px;height:28px;margin-left:3px}
 .video-play:hover,.video-play:focus-visible{transform:scale(1.08);background:rgba(92,201,224,.28);border-color:#fff}
 .shot.is-started .video-play{display:none}
+/* Varios vídeos en el mismo hueco: se apilan y cambian con un fundido, como las fotos de Remolinos */
+.shot--video .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s linear .6s}
+.shot--video .slide.is-active{opacity:1;visibility:visible;transition:opacity .6s var(--ease),visibility 0s}
+.shot--video.is-multi{-webkit-user-select:none;user-select:none}
+.shot--video.is-multi:not(.is-started){touch-action:pan-y}
 .gallery figure:hover .shot img:not(.slide){transform:scale(1.045)}
 .gallery figcaption{display:grid;gap:4px}
 .gallery figcaption strong{font:800 1.1875rem/1.3 var(--font-head);letter-spacing:-.01em;color:#fff}
@@ -281,6 +286,27 @@ h3{font:800 var(--fs-h3)/1.2 var(--font-head);letter-spacing:-.02em}
 .thumb:hover img{opacity:1}
 .thumb[aria-current="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
 .thumb[aria-current="true"] img{opacity:1}
+
+/* Selector de vídeos: las mismas miniaturas, con un triángulo de reproducción.
+   Antes de reproducir salen abajo, como en las fotos; una vez empezado el vídeo
+   salen arriba para no tapar la barra de controles */
+.thumb-play{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));pointer-events:none}
+.shot--video.is-started .slider-strip{top:0;bottom:auto;padding:10px 10px 30px;background:linear-gradient(to bottom,rgba(4,10,15,.9),rgba(4,10,15,.6) 55%,rgba(4,10,15,0));transform:translateY(-100%)}
+.shot--video .slide-count{transition:opacity .25s}
+.shot--video.is-playing .slide-count,.gallery-video:has(:focus-visible) .shot.is-started .slide-count{opacity:0}
+.gallery-video:has(:focus-visible) .slider-strip{opacity:1;visibility:visible;transform:none;transition:transform .45s var(--ease),opacity .3s,visibility 0s}
+.gallery-video:has(:focus-visible) .thumb{opacity:1;transform:none;transition-delay:var(--d),var(--d),0s,0s}
+@media (hover:hover) and (pointer:fine){
+  .gallery-video:hover .slider-strip{opacity:1;visibility:visible;transform:none;transition:transform .45s var(--ease),opacity .3s,visibility 0s}
+  .gallery-video:hover .thumb{opacity:1;transform:none;transition-delay:var(--d),var(--d),0s,0s}
+  .gallery-video:hover .shot.is-started .slide-count{opacity:0}
+}
+/* En pantallas táctiles no hay ratón encima: las miniaturas se ven sobre el póster y se ocultan al reproducir */
+@media (hover:none){
+  .gallery-video .slider-strip{display:grid;opacity:1;visibility:visible;transform:none}
+  .gallery-video .thumb{opacity:1;transform:none}
+  .gallery-video .shot.is-started .slider-strip{display:none}
+}
 
 /* ---------- Fotos a pantalla completa ---------- */
 .shot-zoom{position:absolute;z-index:1;inset:0;width:100%;height:100%;padding:0;background:none;border:0;border-radius:inherit;cursor:zoom-in}
