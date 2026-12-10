@@ -69,6 +69,9 @@ h3{font:800 var(--fs-h3)/1.2 var(--font-head);letter-spacing:-.02em}
 .lead{max-width:34em;margin-top:22px;color:var(--ink-2);font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.7}
 .section-lead{color:var(--ink-2);font-size:var(--fs-body);line-height:1.7}
 
+/* Texto solo para lectores de pantalla y buscadores (repite lo que ya dice el logo) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 /* ---------- Cabecera ---------- */
 .site-header{position:sticky;top:0;z-index:60;background:rgba(22,43,55,.95);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--band-line);box-shadow:var(--band-shadow) rgba(0,0,0,.5)}
 /* Cabecera y pie: franja azul pizarra más clara que el resto de la página, con una línea de luz azul en el borde */
