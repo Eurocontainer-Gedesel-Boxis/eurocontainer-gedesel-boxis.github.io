@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/unidad-eurocontainer.webp">
-<link rel="stylesheet" href="css/styles.css?v=20261209p">
+<link rel="stylesheet" href="css/styles.css?v=20261210a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -460,11 +460,15 @@
         <div class="shot"><img src="assets/img/belly-tank-fabrica.webp" alt="Depósito belly tank blanco en la planta de Eurocontainer" width="1200" height="900" loading="lazy"></div>
         <figcaption><strong>Depósito en planta</strong><span>Belly tank con puertas de registro y placa de características.</span></figcaption>
       </figure>
-      <figure class="gallery-video">
+      <figure class="gallery-video" role="region" aria-roledescription="carrusel" aria-label="Vídeos del montaje y del proceso">
         <div class="shot shot--video">
-          <video controls preload="metadata" playsinline poster="assets/video/montaje-poster.webp?v=2" data-hires="assets/video/montaje-eurocontainer-box-4k.mp4?v=2" width="848" height="478" aria-label="Vídeo: montaje del contenedor y del belly tank con todas sus integraciones">
+          <video class="slide is-active" controls preload="metadata" playsinline poster="assets/video/montaje-poster.webp?v=2" data-thumb="assets/video/montaje-poster-mini.webp" data-hires="assets/video/montaje-eurocontainer-box-4k.mp4?v=2" data-title="Del acero a la energía" data-text="Montaje paso a paso del contenedor y del belly tank con todas sus integraciones." width="848" height="478" aria-label="Vídeo: montaje del contenedor y del belly tank con todas sus integraciones">
             <source src="assets/video/montaje-eurocontainer-box.mp4?v=2" type="video/mp4">
             Tu navegador no puede reproducir este vídeo. <a href="assets/video/montaje-eurocontainer-box.mp4">Descárgalo aquí</a>.
+          </video>
+          <video class="slide" controls preload="none" playsinline poster="assets/video/boxis-recorrido-poster.webp" data-thumb="assets/video/boxis-recorrido-poster-mini.webp" data-hires="assets/video/boxis-recorrido-1080p.mp4" data-title="Del plano al centro de datos" data-text="Recorrido en 3D por todo el proceso: diseño, ingeniería, fabricación, integración del motor, pruebas y puesta en servicio." width="960" height="540" aria-label="Vídeo: recorrido en 3D desde el diseño del grupo electrógeno en contenedor hasta su puesta en servicio en un centro de datos">
+            <source src="assets/video/boxis-recorrido.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este vídeo. <a href="assets/video/boxis-recorrido.mp4">Descárgalo aquí</a>.
           </video>
         </div>
         <figcaption><strong>Del acero a la energía</strong><span>Montaje paso a paso del contenedor y del belly tank con todas sus integraciones.</span></figcaption>
@@ -626,7 +630,7 @@
   </div>
 </footer>
 
-<script src="js/ui.js?v=20261209m" defer></script>
+<script src="js/ui.js?v=20261210a" defer></script>
 <script type="module" src="js/viewer.js"></script>
 </body>
 </html>

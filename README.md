@@ -16,7 +16,9 @@ assets/3d/            Modelo GLB propio (boxis-modelo.glb) y logotipo de Eurocon
 assets/logos/         Logotipos de BOX, Eurocontainer y E=Gedesel: `*-color.png` (a color, para fondo oscuro) y `*-original.png` (colores tal cual, para fondo claro)
 assets/img/           Fotografías de la unidad y del belly tank
 assets/img/remolinos/ Pase de fotos de Remolinos: vista aérea (01, la principal) y ampliaciones (02 a 06), con miniatura `-mini` y versión grande `-full`
-assets/video/         Vídeo del montaje del contenedor y del belly tank (H.264, con audio): versión ligera 848×478 para la vista normal, versión 4K nativa 3840×2160 (archivo original del propietario del sitio) para pantalla completa, y el póster
+assets/video/         Los dos vídeos del selector de la galería (cada uno con versión ligera para la vista normal, versión grande para pantalla completa, póster y miniatura `-mini`):
+                      1. `montaje-*`: montaje del contenedor y del belly tank (H.264, con audio), ligera 848×478 y 4K nativa 3840×2160 (archivo original del propietario del sitio)
+                      2. `boxis-recorrido*`: recorrido 3D del proceso de BOX Integration Systems (H.264, sin audio), ligera 960×540 y 1080p
 vendor/three/         three.js (r188dev) incluido en local (la página funciona sin CDN ni conexión a otros servidores)
 ```
 
