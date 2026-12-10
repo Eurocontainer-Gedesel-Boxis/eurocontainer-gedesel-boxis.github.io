@@ -18,7 +18,7 @@ assets/img/           Fotografías de la unidad y del belly tank
 assets/img/remolinos/ Pase de fotos de Remolinos: vista aérea (01, la principal) y ampliaciones (02 a 06), con miniatura `-mini` y versión grande `-full`
 assets/video/         Los dos vídeos del selector de la galería (cada uno con versión ligera para la vista normal, versión grande para pantalla completa, póster y miniatura `-mini`):
                       1. `montaje-*`: montaje del contenedor y del belly tank (H.264, con audio), ligera 848×478 y 4K nativa 3840×2160 (archivo original del propietario del sitio)
-                      2. `boxis-recorrido*`: recorrido 3D del proceso de BOX Integration Systems (H.264, sin audio), ligera 960×540 y 1080p
+                      2. `boxis-recorrido*`: recorrido 3D del proceso de BOX Integration Systems (H.264, sin audio), ligera 960×540 y 1080p; empieza y termina con el mismo rótulo de las tres empresas que el cierre del vídeo 1
 vendor/three/         three.js (r188dev) incluido en local (la página funciona sin CDN ni conexión a otros servidores)
 ```
 
