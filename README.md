@@ -61,4 +61,4 @@ Las tres tarjetas del equipo de BOX Integration Systems tienen el mismo formato 
 
 ## Firma de correo
 
-`firma.html` (no indexada) contiene la firma de Rubén Ruiz para Outlook: el GIF `assets/firma-ruben-ruiz-boxis-v1.gif` (600×338, en bucle) enlazado a esta página. Se abre en el navegador, se copia con Ctrl+A y Ctrl+C y se pega en el editor de firmas de Outlook; la imagen se sirve desde esta web, así que no caduca. Si se cambia el diseño, se sube con otro nombre (`-v2`, `-v3`…) porque el Outlook nuevo guarda en caché la imagen de cada dirección.
+`firma.html` (no indexada) contiene la firma de Rubén Ruiz para Outlook: el GIF `assets/firma-ruben-ruiz-boxis-v2.gif` (versión navideña, 600×338, en bucle; la v1 corporativa sigue en `assets/firma-ruben-ruiz-boxis-v1.gif`) enlazado a esta página. Se abre en el navegador, se copia con Ctrl+A y Ctrl+C y se pega en el editor de firmas de Outlook; la imagen se sirve desde esta web, así que no caduca. Si se cambia el diseño, se sube con otro nombre (`-v2`, `-v3`…) porque el Outlook nuevo guarda en caché la imagen de cada dirección.
