@@ -295,6 +295,36 @@
     });
     box.append(badge, strip);
 
+    /* Móvil y tableta: selector siempre visible debajo del vídeo, también mientras se reproduce
+       (allí las miniaturas superpuestas no se pueden usar porque el reproductor se queda con los toques) */
+    const sw = document.createElement('div');
+    sw.className = 'video-switch';
+    sw.setAttribute('role', 'group');
+    sw.setAttribute('aria-label', T('Elegir vídeo', 'Choose video'));
+    const swBtns = videos.map((v, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vs-btn';
+      const im = document.createElement('img');
+      im.src = v.dataset.thumb || v.getAttribute('poster') || '';
+      im.alt = ''; im.width = 96; im.height = 54; im.decoding = 'async';
+      const tx = document.createElement('span');
+      const num = document.createElement('b');
+      num.textContent = pad(i + 1);
+      tx.append(num, document.createTextNode(titleOf(v)));
+      b.append(im, tx);
+      b.addEventListener('click', () => {
+        if (i === index) return;
+        const prev = active();
+        const wasPlaying = !prev.paused && !prev.ended;
+        go(i);
+        if (wasPlaying) { const nv = active(); markStarted(nv); const p = nv.play(); if (p && p.catch) p.catch(() => {}); }
+      });
+      sw.appendChild(b);
+      return b;
+    });
+    box.after(sw);
+
     const capT = fig && fig.querySelector('figcaption strong');
     const capS = fig && fig.querySelector('figcaption span');
     const render = () => {
@@ -305,6 +335,7 @@
         v.inert = !on;
       });
       thumbs.forEach((b, i) => { if (i === index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      swBtns.forEach((b, i) => { if (i === index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       badge.innerHTML = '<b>' + pad(index + 1) + '</b> / ' + pad(n);
       const v = active();
       if (v.preload === 'none') v.preload = 'metadata';
