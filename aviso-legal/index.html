@@ -27,7 +27,12 @@ a{color:var(--blue-soft)}
 .sep{width:1px;height:22px;background:rgba(205,226,236,.28)}
 .nav{display:flex;gap:16px;font-size:14px;font-weight:600}
 .nav a{text-decoration:none;color:var(--ink-2)}.nav a:hover{color:#fff}
-.lang{padding:2px 10px;border:1px solid rgba(205,226,236,.26);border-radius:999px;font-size:12px;letter-spacing:.06em}
+.nav{align-items:center}
+.lang-flags{display:inline-flex;align-items:center;gap:7px}
+.lang-flag{display:block;line-height:0;border-radius:3px;opacity:.7;filter:saturate(.85);transition:opacity .2s,filter .2s}
+.lang-flag svg{display:block;width:22px;height:15px;border-radius:2.5px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.lang-flag.is-current{opacity:1;filter:none}.lang-flag.is-current svg{box-shadow:0 0 0 1.5px var(--blue-soft)}
+.lang-flag:hover{opacity:1;filter:none}
 main{padding-block:48px 64px}
 h1{font:800 clamp(28px,4vw,40px)/1.1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;color:#fff}
 .upd{margin-top:8px;font-size:13px;color:var(--muted)}
@@ -47,7 +52,7 @@ footer{border-top:1px solid var(--line);padding-block:22px;font-size:13px;color:
 <body>
 <header class="top"><div class="wrap">
   <a class="brands" href="/" aria-label="Volver a la web"><img class="e" src="/assets/logos/eurocontainer-color.png" alt="Eurocontainer"><span class="sep"></span><img class="g" src="/assets/logos/gedesel-color.png" alt="E=Gedesel"><span class="sep"></span><img class="b" src="/assets/logos/boxis-color.png" alt="BOX Integration Systems"></a>
-  <nav class="nav"><a href="/">Volver a la web</a><a class="lang" href="/en/legal-notice/" lang="en" hreflang="en">English</a></nav>
+  <nav class="nav"><a href="/">Volver a la web</a><span class="lang-flags"><a href="/aviso-legal/" class="lang-flag is-current" lang="es" hreflang="es" title="Español" aria-label="Español" aria-current="true"><svg viewBox="0 0 750 500" aria-hidden="true" focusable="false"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg></a><a href="/en/legal-notice/" class="lang-flag lang-switch" lang="en" hreflang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="ukS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#ukS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span></nav>
 </div></header>
 <main class="wrap">
   <h1>Aviso legal y privacidad</h1>
