@@ -500,6 +500,8 @@
   if (sedesMore.length) {
     sedesMore.forEach((d) => d.addEventListener('toggle', () => {
       if (d.open) sedesMore.forEach((o) => { if (o !== d) o.open = false; });
+      const sec = d.closest('section');
+      if (sec) sec.classList.toggle('has-pop', sedesMore.some((o) => o.open && sec.contains(o)));
     }));
     document.addEventListener('click', (e) => {
       sedesMore.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; });
