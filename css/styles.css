@@ -92,9 +92,13 @@ h3{font:800 var(--fs-h3)/1.2 var(--font-head);letter-spacing:-.02em}
 .main-nav a:hover,.main-nav a[aria-current="true"]{color:#fff}
 .main-nav a:hover::after,.main-nav a[aria-current="true"]::after{right:0}
 .main-nav .main-nav-cta{color:var(--blue-soft)}
-.main-nav .lang-switch{padding:4px 10px;border:1px solid var(--line-2);border-radius:999px;font-size:12px;letter-spacing:.08em;line-height:1.2;color:var(--ink-2)}
-.main-nav .lang-switch::after{display:none}
-.main-nav .lang-switch:hover{border-color:var(--blue);color:#fff}
+.main-nav .lang-flags{display:inline-flex;align-items:center;gap:7px}
+.main-nav .lang-flag{display:block;padding:0;line-height:0;border-radius:3px;opacity:.7;filter:saturate(.85);transition:opacity .2s,filter .2s,transform .2s}
+.main-nav .lang-flag::after{display:none}
+.main-nav .lang-flag svg{display:block;width:22px;height:15px;border-radius:2.5px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.main-nav .lang-flag.is-current{opacity:1;filter:none}
+.main-nav .lang-flag.is-current svg{box-shadow:0 0 0 1.5px var(--blue-soft)}
+.main-nav .lang-flag:hover{opacity:1;filter:none;transform:translateY(-1px)}
 
 /* ---------- Botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:6px;font-size:var(--fs-small);font-weight:700;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
