@@ -2,6 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* La web se abre siempre arriba del todo: no recuerda la posición al recargar ni salta a anclas (#...) */
+(function () {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
+  function toTop() { if (!moved && (window.scrollX || window.scrollY)) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+  addEventListener('DOMContentLoaded', toTop);
+  addEventListener('load', toTop);
+  addEventListener('pageshow', function (e) { if (!e.persisted) toTop(); });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09131b">
 <title>Eurocontainer · Gedesel · BOX Integration Systems (BOXIS) | Zaragoza, Spain</title>
