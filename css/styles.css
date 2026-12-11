@@ -92,6 +92,9 @@ h3{font:800 var(--fs-h3)/1.2 var(--font-head);letter-spacing:-.02em}
 .main-nav a:hover,.main-nav a[aria-current="true"]{color:#fff}
 .main-nav a:hover::after,.main-nav a[aria-current="true"]::after{right:0}
 .main-nav .main-nav-cta{color:var(--blue-soft)}
+.main-nav .lang-switch{padding:4px 10px;border:1px solid var(--line-2);border-radius:999px;font-size:12px;letter-spacing:.08em;line-height:1.2;color:var(--ink-2)}
+.main-nav .lang-switch::after{display:none}
+.main-nav .lang-switch:hover{border-color:var(--blue);color:#fff}
 
 /* ---------- Botones ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:6px;font-size:var(--fs-small);font-weight:700;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
@@ -408,13 +411,17 @@ html.lb-lock{overflow:hidden}
 .site-footer{position:relative;background:var(--band);border-top:1px solid var(--band-line);box-shadow:0 -10px 28px rgba(0,0,0,.45)}
 .site-footer::before{top:-1px}
 /* Pie: solo los tres logos centrados; cada uno lleva a su web oficial */
-.footer-inner{display:flex;justify-content:center;padding-block:clamp(26px,4vw,40px)}
+.footer-inner{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vw,18px);padding-block:clamp(26px,4vw,40px)}
 .footer-brands{--fl:clamp(15px,5vw,36px);display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:0}
 /* Separadores entre las tres empresas, igual que en la cabecera */
 .footer-sep{width:1px;height:calc(var(--fl) * .95);flex:none;background:var(--line-2)}
 .footer-brand{display:flex;align-items:center;justify-content:center;padding:clamp(8px,1.4vw,16px) clamp(8px,1.6vw,20px);border:1px solid transparent;border-radius:var(--r);transition:background .2s,border-color .2s,transform .2s var(--ease)}
 .footer-brand:hover{background:rgba(220,238,245,.05);border-color:var(--line);transform:translateY(-2px)}
 .footer-logo{display:block;width:auto;flex:none}
+.footer-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:0;font-size:12.5px;line-height:1.4;color:var(--ink-2);text-align:center}
+.footer-meta a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.footer-meta a:hover{color:#fff;border-bottom-color:var(--blue)}
+.footer-dot{opacity:.5}
 .footer-logo--euro{height:var(--fl)}
 .footer-logo--gedesel{height:calc(var(--fl) * .8)}
 .footer-logo--boxis{height:calc(var(--fl) * 1.22)}
