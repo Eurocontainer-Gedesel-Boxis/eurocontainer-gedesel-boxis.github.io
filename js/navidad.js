@@ -48,13 +48,22 @@ html.navidad{--x-red:#d42a3c;--x-white:#f7fafc;--x-gold:#f6d27a;
 @keyframes xmasTw{0%{opacity:1;filter:brightness(1.15)}55%{opacity:.85}100%{opacity:.35;filter:brightness(.7)}}
 .xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
 
-/* Felicitación */
-.xmas-greet{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px}
-.xmas-greet .xg-t{font:400 clamp(30px,3.2vw,40px)/1 'XmasScript',cursive;background:linear-gradient(180deg,#fff1c4 0%,#f6d27a 48%,#d89d2e 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f6d27a;filter:drop-shadow(0 0 10px rgba(246,210,122,.28));padding:.08em .1em .12em 0}
-.xmas-greet .xg-s{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
-.xmas-greet .xg-s b{color:var(--x-gold);font-weight:700}
-.xmas-greet .xd-spark{position:relative;top:auto;right:auto;width:40px;height:27px;margin-left:-6px;align-self:flex-start}
+/* Felicitación: rótulo dorado con un brillo que recorre las letras, frase con energía y vaivén flotante */
+.xmas-greet{position:relative;width:max-content;max-width:100%;margin:0 0 26px;animation:xgFloat 6.5s ease-in-out infinite}
+@keyframes xgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.xmas-greet .xg-row{display:flex;align-items:flex-start;gap:4px}
+.xmas-greet .xg-t{margin:0;font:400 clamp(46px,4.6vw,66px)/1.05 'XmasScript',cursive;letter-spacing:.005em;padding:.06em .14em .16em 0;
+  background:linear-gradient(100deg,#b9801f 0%,#f2c868 18%,#fff7dc 30%,#f6d27a 40%,#d39a2c 58%,#f6d27a 76%,#fff1c4 86%,#c98d26 100%) 0 0/260% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f6d27a;
+  filter:drop-shadow(0 2px 0 rgba(90,52,8,.55)) drop-shadow(0 0 16px rgba(246,210,122,.32));animation:xgShine 6s linear infinite}
+@keyframes xgShine{from{background-position:110% 0}to{background-position:-150% 0}}
+.xmas-greet .xg-row .xd-spark{position:relative;top:auto;right:auto;flex:none;width:54px;height:36px;margin:4px 0 0 -6px}
+.xmas-greet .xg-s{display:flex;align-items:center;gap:12px;margin:2px 0 0;font:600 clamp(16px,1.3vw,19px)/1.35 var(--font-head);letter-spacing:-.005em;color:#e9f5f9}
+.xmas-greet .xg-s b{font-weight:800;color:var(--x-gold);text-shadow:0 0 12px rgba(246,210,122,.45)}
+.xg-bolt{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,rgba(246,210,122,.24),rgba(246,210,122,.04) 70%);animation:xgPulse 2.6s ease-in-out infinite}
+.xg-bolt svg{width:17px;height:17px;fill:#ffe08a;filter:drop-shadow(0 0 4px rgba(255,214,110,.9))}
+@keyframes xgPulse{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(246,210,122,.7),0 0 9px rgba(246,210,122,.28)}50%{box-shadow:inset 0 0 0 1.5px rgba(255,232,160,1),0 0 22px rgba(246,210,122,.65)}}
 
 /* Estrellas que titilan */
 .xd-spark{position:absolute;z-index:3;top:-17px;right:18px;width:60px;height:40px;pointer-events:none;filter:drop-shadow(0 0 5px rgba(246,210,122,.75))}
@@ -123,7 +132,11 @@ html.navidad .btn::after{inset:-2px;box-shadow:var(--x-glow);opacity:.95}
 html.navidad .ctl:hover::after,html.navidad .viewer-chips button:hover::after,html.navidad .viewer-chips button[aria-pressed="true"]::after,
 html.navidad .sedes-more summary:hover::after,html.navidad .sedes-more[open] summary::after,html.navidad .vs-btn[aria-current="true"]::after{opacity:1;box-shadow:var(--x-glow)}
 html.navidad .sede-group{position:relative}
-@media (prefers-reduced-motion:reduce){.xmas-bulb,.xd-spark use,.xd-neon,.xd-band::before,.xd-ring::after,html.navidad .scroll-line::after,html.navidad .eyebrow::after,html.navidad .main-nav a::before,html.navidad .viewer-tab::before,html.navidad .act::after,html.navidad .text-link::after,html.navidad .sede-route::after{animation:none}}
+/* Tubo de neón bajo el símbolo de cada empresa en «Dónde estamos» */
+html.navidad .sede-group-name{position:relative}
+html.navidad .sede-group-name::after{content:"";position:absolute;left:3px;width:26px;bottom:-7px;height:3px;border-radius:3px;background:#fff4f4;pointer-events:none;
+  box-shadow:var(--x-glow);animation:xdHue 7s linear var(--xd-o,0s) infinite;will-change:filter}
+@media (prefers-reduced-motion:reduce){.xmas-greet,.xmas-greet .xg-t,.xg-bolt,.xmas-bulb,.xd-spark use,.xd-neon,html.navidad .sede-group-name::after,.xd-band::before,.xd-ring::after,html.navidad .scroll-line::after,html.navidad .eyebrow::after,html.navidad .main-nav a::before,html.navidad .viewer-tab::before,html.navidad .act::after,html.navidad .text-link::after,html.navidad .sede-route::after{animation:none}}
 @media print{.xmas-lights,.xmas-snow,.xd-spark,.xd-band,.xd-neon{display:none}}`;
   const style = document.createElement('style');
   style.id = 'navidad-css';
@@ -142,14 +155,13 @@ html.navidad .sede-group{position:relative}
   /* ---------- Felicitación en la portada ---------- */
   const heroCopy = document.querySelector('.hero-copy');
   if (heroCopy) {
-    const p = document.createElement('p');
-    p.className = 'xmas-greet';
-    p.innerHTML = EN
-      ? '<span class="xg-t">Happy Holidays!</span><span class="xg-s">and a prosperous <b>2027</b></span>'
-      : '<span class="xg-t">¡Felices Fiestas!</span><span class="xg-s">y próspero <b>2027</b></span>';
-    spark(p);
-    p.insertBefore(p.lastElementChild, p.children[1]);   // estrellas entre el saludo y «próspero 2027»
-    heroCopy.insertBefore(p, heroCopy.firstElementChild);
+    const g = document.createElement('div');
+    g.className = 'xmas-greet';
+    g.innerHTML = '<div class="xg-row"><p class="xg-t">' + (EN ? 'Happy Holidays!' : '¡Felices Fiestas!') + '</p></div>'
+      + '<p class="xg-s"><span class="xg-bolt" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg></span>'
+      + '<span>' + (EN ? 'Here’s to a <b>2027</b> full of energy' : 'Que <b>2027</b> llegue cargado de energía') + '</span></p>';
+    spark(g.firstElementChild);
+    heroCopy.insertBefore(g, heroCopy.firstElementChild);
   }
 
   /* ---------- Tarjetas, paneles y botones ---------- */
