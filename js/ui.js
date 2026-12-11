@@ -5,6 +5,9 @@
   'use strict';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* Idioma de la página: la misma interfaz sirve para la versión en español y en inglés */
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  const T = (es, en) => (EN ? en : es);
 
   /* ---------- Barra de progreso ---------- */
   const line = document.getElementById('scrollLine');
@@ -125,7 +128,7 @@
       b.type = 'button';
       b.className = 'thumb';
       b.style.setProperty('--i', i);
-      b.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' de ' + n + ': ' + img.alt);
+      b.setAttribute('aria-label', T('Ver foto ', 'View photo ') + (i + 1) + T(' de ', ' of ') + n + ': ' + img.alt);
       const t = document.createElement('img');
       t.src = img.dataset.thumb || img.getAttribute('src');
       t.alt = '';
@@ -262,7 +265,7 @@
     });
 
     if (n < 2) {
-      btn.setAttribute('aria-label', 'Reproducir el vídeo: ' + titleOf(videos[0]));
+      btn.setAttribute('aria-label', T('Reproducir el vídeo: ', 'Play video: ') + titleOf(videos[0]));
       return;
     }
 
@@ -278,7 +281,7 @@
       b.type = 'button';
       b.className = 'thumb thumb--video';
       b.style.setProperty('--i', i);
-      b.setAttribute('aria-label', 'Ver vídeo ' + (i + 1) + ' de ' + n + ': ' + titleOf(v));
+      b.setAttribute('aria-label', T('Ver vídeo ', 'View video ') + (i + 1) + T(' de ', ' of ') + n + ': ' + titleOf(v));
       const t = document.createElement('img');
       t.src = v.dataset.thumb || v.getAttribute('poster') || '';
       t.alt = '';
@@ -305,7 +308,7 @@
       badge.innerHTML = '<b>' + pad(index + 1) + '</b> / ' + pad(n);
       const v = active();
       if (v.preload === 'none') v.preload = 'metadata';
-      btn.setAttribute('aria-label', 'Reproducir el vídeo: ' + titleOf(v));
+      btn.setAttribute('aria-label', T('Reproducir el vídeo: ', 'Play video: ') + titleOf(v));
       if (capT && v.dataset.title) capT.textContent = v.dataset.title;
       if (capS && v.dataset.text) capS.textContent = v.dataset.text;
       syncState();
@@ -358,7 +361,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'shot-zoom';
-      btn.setAttribute('aria-label', 'Ver a pantalla completa: ' + title);
+      btn.setAttribute('aria-label', T('Ver a pantalla completa: ', 'View full screen: ') + title);
       btn.innerHTML = '<span class="zoom-chip">' + icon('i-expand') + '</span>';
       /* El clic se recoge en toda la foto (no solo en el botón): con la inclinación 3D
          de las tarjetas, la imagen puede quedar por delante del botón al pasar el ratón */
@@ -374,14 +377,14 @@
     if (items.length) {
       const dlg = document.createElement('dialog');
       dlg.className = 'lightbox';
-      dlg.setAttribute('aria-label', 'Foto a pantalla completa');
+      dlg.setAttribute('aria-label', T('Foto a pantalla completa', 'Full-screen photo'));
       dlg.innerHTML =
         '<div class="lb-inner">' +
           '<div class="lb-top"><span class="lb-count" aria-live="polite"></span>' +
-          '<button type="button" class="lb-btn lb-close" aria-label="Cerrar">' + icon('i-close') + '</button></div>' +
+          '<button type="button" class="lb-btn lb-close" aria-label="' + T('Cerrar', 'Close') + '">' + icon('i-close') + '</button></div>' +
           '<div class="lb-stage"><img class="lb-img" alt="" decoding="async">' +
-          '<button type="button" class="lb-btn lb-nav lb-prev" aria-label="Foto anterior">' + icon('i-prev') + '</button>' +
-          '<button type="button" class="lb-btn lb-nav lb-next" aria-label="Foto siguiente">' + icon('i-next') + '</button></div>' +
+          '<button type="button" class="lb-btn lb-nav lb-prev" aria-label="' + T('Foto anterior', 'Previous photo') + '">' + icon('i-prev') + '</button>' +
+          '<button type="button" class="lb-btn lb-nav lb-next" aria-label="' + T('Foto siguiente', 'Next photo') + '">' + icon('i-next') + '</button></div>' +
           '<p class="lb-cap"><strong></strong><span></span></p>' +
         '</div>';
       document.body.appendChild(dlg);
@@ -445,8 +448,8 @@
   const sedeBtns = [...document.querySelectorAll('button[data-sede]')];
   if (sedeMap && sedeBtns.length) {
     sedeBtns.forEach((btn) => btn.addEventListener('click', () => {
-      sedeMap.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(btn.dataset.sede) + '&hl=es&z=16&t=k&output=embed';
-      sedeMap.title = 'Mapa: ' + btn.dataset.sedeName;
+      sedeMap.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(btn.dataset.sede) + '&hl=' + T('es', 'en') + '&z=16&t=k&output=embed';
+      sedeMap.title = T('Mapa: ', 'Map: ') + btn.dataset.sedeName;
       sedeBtns.forEach((b) => {
         const on = b.dataset.sede === btn.dataset.sede;   /* Remolinos aparece en Eurocontainer y en BOX */
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -484,12 +487,18 @@
     elias:     { first: 'Elias',     last: 'El Gharib',   full: 'Elias El Gharib',     role: 'Delineante de diseño eléctrico y técnico de calidad', phone: '+34 686 672 707', email: 'egharib@boxis.es',  hours: 'Lunes a viernes, 08:00–16:00' },
     daniel:    { first: 'Daniel',    last: 'Errasti',     full: 'Daniel Errasti',      role: 'Delineante de diseño mecánico',                       phone: '+34 636 349 090', email: 'derrasti@boxis.es', hours: 'Lunes a viernes, 08:00–16:00' }
   };
+  const ROLE_EN = {
+    'Director de proyecto': 'Project Director',
+    'Delineante de diseño eléctrico y técnico de calidad': 'Electrical Design Drafter & Quality Technician',
+    'Delineante de diseño mecánico': 'Mechanical Design Drafter'
+  };
   const esc = (v) => String(v || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
 
   document.querySelectorAll('[data-contact-id]').forEach((button) => {
     button.addEventListener('click', () => {
-      const p = team[button.dataset.contactId];
-      if (!p) return;
+      const p0 = team[button.dataset.contactId];
+      if (!p0) return;
+      const p = EN ? { ...p0, role: ROLE_EN[p0.role] || p0.role, hours: p0.hours.replace('Lunes a viernes', 'Monday to Friday') } : p0;
       const lines = [
         'BEGIN:VCARD', 'VERSION:3.0',
         'N:' + esc(p.last) + ';' + esc(p.first) + ';;;',
@@ -498,7 +507,7 @@
       lines.push(
         'TEL;TYPE=CELL:' + p.phone,
         'EMAIL;TYPE=WORK:' + p.email,
-        'ADR;TYPE=WORK:;;Carretera Alagón–Tudela (A-126) km 44\\,900;Remolinos;Zaragoza;50637;España',
+        'ADR;TYPE=WORK:;;Carretera Alagón–Tudela (A-126) km 44\\,900;Remolinos;Zaragoza;50637;' + T('España', 'Spain'),
         'URL:https://boxis.es/',
         'NOTE:' + esc(p.hours),
         'END:VCARD'

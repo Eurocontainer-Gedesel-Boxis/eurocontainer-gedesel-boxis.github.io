@@ -13,11 +13,17 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const MODEL_URL = './assets/3d/boxis-modelo.glb';
-const DRACO_PATH = './vendor/three/addons/libs/draco/gltf/';
-const DECAL_SIDE = './assets/3d/decal-eurocontainer-side.png';
-const DECAL_END = './assets/3d/decal-eurocontainer-tower.png';
-const FALLBACK_IMG = './assets/img/unidad-eurocontainer.webp';
+/* Rutas relativas a este archivo (no a la página), para que funcionen igual en / y en /en/ */
+const here = (p) => new URL(p, import.meta.url).href;
+const MODEL_URL = here('../assets/3d/boxis-modelo.glb');
+const DRACO_PATH = here('../vendor/three/addons/libs/draco/gltf/');
+const DECAL_SIDE = here('../assets/3d/decal-eurocontainer-side.png');
+const DECAL_END = here('../assets/3d/decal-eurocontainer-tower.png');
+const FALLBACK_IMG = here('../assets/img/unidad-eurocontainer.webp');
+
+/* Idioma de la página */
+const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+const T = (es, en) => (EN ? en : es);
 
 const $ = (id) => document.getElementById(id);
 const stage = $('modelStage');
@@ -78,6 +84,25 @@ const PARTS = {
     desc: 'Batería de filtros en el extremo opuesto a la torre. Depuran el aire que entra al contenedor para el motor y la refrigeración.'
   }
 };
+const PARTS_EN = {
+  shell:   { short: 'Container', name: 'Eurocontainer container', desc: 'Corrugated steel enclosure with service doors and a reinforced frame. It houses and protects all the equipment and travels as a single unit.' },
+  tank:    { short: 'Belly tank', name: 'Belly tank', desc: 'Double-walled tank built into the container floor. Its internal transverse baffles reinforce the structure and contain the fuel.' },
+  tower:   { short: 'Discharge tower', name: 'Air discharge tower', desc: 'Two modules stacked on the end of the container. They duct the hot radiator air upwards and release it above the unit.' },
+  engine:  { short: 'Engine', name: 'Generator engine', desc: 'Generator set engine assembly, with its manifolds and pipework, mounted on a base frame in the middle of the container.' },
+  cooling: { short: 'Radiator and fan', name: 'Cooling radiator and fan', desc: 'Heat exchanger and fan of the cooling circuit, placed under the tower to push the hot air upwards.' },
+  exhaust: { short: 'Exhaust and silencer', name: 'Exhaust and silencer', desc: 'Insulated exhaust pipe running through the roof and a horizontal silencer resting on steel saddles.' },
+  power:   { short: 'Power panel', name: 'Power panel', desc: 'Main electrical power cabinet of the generator set, next to the side wall of the container.' },
+  control: { short: 'Control panels', name: 'Control panels', desc: 'Control and monitoring panels fixed to the inner wall: operation, protection and equipment supervision.' },
+  filters: { short: 'Air filters', name: 'Intake air filters', desc: 'Filter bank at the end opposite the tower. It cleans the air entering the container for the engine and the cooling system.' }
+};
+const MODES_EN = {
+  exterior: { title: 'Complete unit', desc: 'Container with integrated belly tank, air discharge tower and silencer. Tap an area to see what it does.' },
+  interior: { title: 'Container interior', desc: 'Section with the roof, the tower and the side wall removed: engine, radiator, electrical panels and air filters.' },
+  tank:     { title: 'Belly tank interior', desc: 'Lower tank opened on one side: transverse baffles that reinforce the structure and limit fuel movement.' }
+};
+if (EN) {
+  for (const [k, v] of Object.entries(PARTS_EN)) if (PARTS[k]) Object.assign(PARTS[k], v);
+}
 const PART_BY_ID = Object.fromEntries(Object.entries(PARTS).map(([k, p]) => [p.id, k]));
 
 const MODES = {
@@ -108,6 +133,8 @@ const MODES = {
     sun: [8, 15, 3], lamps: 0
   }
 };
+if (EN) { for (const [k, v] of Object.entries(MODES_EN)) if (MODES[k]) Object.assign(MODES[k], v); }
+
 
 /* Apariencia por material del GLB (los colores del archivo son de maqueta) */
 const LOOKS = {
@@ -315,7 +342,7 @@ function fail(message) {
     const img = document.createElement('img');
     img.className = 'viewer-fallback';
     img.src = FALLBACK_IMG;
-    img.alt = 'Fotografía de la unidad Eurocontainer con torre de extracción';
+    img.alt = T('Fotografía de la unidad Eurocontainer con torre de extracción', 'Photo of the Eurocontainer unit with its air discharge tower');
     stage.prepend(img);
   }
 }
@@ -326,7 +353,7 @@ async function main() {
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (err) {
-    fail('Tu navegador no puede mostrar el modelo 3D. Te mostramos una fotografía de la unidad.');
+    fail(T('Tu navegador no puede mostrar el modelo 3D. Te mostramos una fotografía de la unidad.', 'Your browser cannot display the 3D model, so here is a photo of the unit.'));
     return;
   }
   renderer.setClearColor(0x000000, 0);
@@ -393,18 +420,18 @@ async function main() {
   };
 
   /* ---- Carga ---- */
-  stateText.textContent = 'Cargando modelo 3D…';
+  stateText.textContent = T('Cargando modelo 3D…', 'Loading 3D model…');
   const draco = new DRACOLoader();
   draco.setDecoderPath(DRACO_PATH);
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
   const gltf = await new Promise((resolve, reject) => {
     loader.load(MODEL_URL, resolve, (e) => {
-      if (e.lengthComputable && e.total) stateText.textContent = 'Cargando modelo 3D… ' + Math.round((e.loaded / e.total) * 100) + ' %';
+      if (e.lengthComputable && e.total) stateText.textContent = T('Cargando modelo 3D… ', 'Loading 3D model… ') + Math.round((e.loaded / e.total) * 100) + ' %';
     }, reject);
   });
   const T1 = performance.now();
-  stateText.textContent = 'Preparando materiales y superficies…';
+  stateText.textContent = T('Preparando materiales y superficies…', 'Preparing materials and surfaces…');
   await nextFrame();
 
   /* ---- Agrupar por material ---- */
@@ -1033,7 +1060,7 @@ async function main() {
     const use = autoBtn.querySelector('use');
     const label = autoBtn.querySelector('span');
     if (use) use.setAttribute('href', userAuto ? '#i-pause' : '#i-play');
-    if (label) label.textContent = userAuto ? 'Pausar' : 'Girar';
+    if (label) label.textContent = userAuto ? T('Pausar', 'Pause') : T('Girar', 'Rotate');
   }
   paintAuto();
   autoBtn && autoBtn.addEventListener('click', () => { userAuto = !userAuto; paintAuto(); dirty = true; });
@@ -1130,7 +1157,7 @@ async function main() {
   setInfo(MODES.exterior.title, MODES.exterior.desc);
   syncScalars();
   applyView(presetView('exterior'));
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); running = false; fail('Se perdió el contexto gráfico. Recarga la página para ver el modelo 3D.'); });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); running = false; fail(T('Se perdió el contexto gráfico. Recarga la página para ver el modelo 3D.', 'The graphics context was lost. Reload the page to see the 3D model.')); });
   requestAnimationFrame(frame);
   await nextFrame();
   renderer.shadowMap.needsUpdate = true;
@@ -1151,5 +1178,5 @@ async function main() {
 
 main().catch((err) => {
   console.error('[visor 3D]', err);
-  fail('No se pudo cargar el modelo 3D. Te mostramos una fotografía de la unidad.');
+  fail(T('No se pudo cargar el modelo 3D. Te mostramos una fotografía de la unidad.', 'The 3D model could not be loaded, so here is a photo of the unit.'));
 });
