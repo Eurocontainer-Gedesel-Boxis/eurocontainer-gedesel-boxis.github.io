@@ -285,7 +285,7 @@
 /* Estadísticas sin cookies (GoatCounter). ?origen=qr|firma|dossier marca de dónde llega la visita y se quita de la dirección. */
 (function () {
   var q = new URLSearchParams(location.search), o = q.get('origen');
-  var ref = { qr: 'QR tarjetas', firma: 'Firma de correo', dossier: 'Dossier PDF' }[o] || '';
+  var ref = { qr: 'QR-tarjetas', firma: 'Firma-correo', dossier: 'Dossier-PDF' }[o] || '';
   if (o) { q.delete('origen'); var r = q.toString(); history.replaceState(null, '', location.pathname + (r ? '?' + r : '') + location.hash); }
   window.__gcRef = ref;
   window.__gcLoaded = function () {
