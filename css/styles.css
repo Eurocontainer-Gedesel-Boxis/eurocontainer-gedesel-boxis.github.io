@@ -535,7 +535,11 @@ html.lb-lock{overflow:hidden}
 .sede-group>summary::-webkit-details-marker{display:none}
 .sede-group>summary:hover{background:rgba(220,238,245,.05)}
 .sede-group-name{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:var(--fs-body)}
-.sede-group-name::before{content:"";width:8px;height:8px;flex:none;background:var(--accent);transform:rotate(45deg)}
+.sede-group-name::before{content:"";width:32px;height:24px;flex:none;background:center/contain no-repeat}
+/* Símbolo de cada empresa delante de su nombre */
+.sede-group--euro .sede-group-name::before{background-image:url(../assets/logos/simbolo-eurocontainer.png)}
+.sede-group--ged .sede-group-name::before{background-image:url(../assets/logos/simbolo-gedesel.png)}
+.sede-group--box .sede-group-name::before{background-image:url(../assets/logos/simbolo-boxis.png)}
 .sede-group-count{color:var(--muted);font-size:var(--fs-small)}
 .sede-group .sg-chev{width:18px;height:18px;margin-left:auto;color:var(--accent);transform:rotate(90deg);transition:transform .25s var(--ease)}
 .sede-group[open] .sg-chev{transform:rotate(-90deg)}
@@ -561,7 +565,7 @@ button.sede-select{cursor:pointer}
   .sede-group>summary{flex-wrap:wrap;row-gap:2px}
   .sede-group-name{white-space:nowrap}
   .sede-group .sg-chev{order:2}
-  .sede-group-count{order:3;flex-basis:100%;padding-left:18px}
+  .sede-group-count{order:3;flex-basis:100%;padding-left:42px}   /* alineado con el nombre, tras el símbolo */
   .sede{grid-template-columns:minmax(0,1fr);padding:12px 14px}
   .sede-route{padding:2px 0}
 }
