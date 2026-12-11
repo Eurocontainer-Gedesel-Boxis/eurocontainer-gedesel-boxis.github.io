@@ -33,6 +33,8 @@
   const card = 'linear-gradient(155deg,rgba(25,46,60,.92),rgba(11,25,35,.94))';
   const css = `
 @font-face{font-family:'XmasScript';src:url(/assets/fonts/great-vibes.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'XmasSerif';src:url(/assets/fonts/cormorant-garamond-500-italic.woff2) format('woff2');font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:'XmasSerif';src:url(/assets/fonts/cormorant-garamond-600-italic.woff2) format('woff2');font-style:italic;font-weight:600;font-display:swap}
 html.navidad{--x-red:#d42a3c;--x-white:#f7fafc;--x-gold:#f6d27a;
   --x-candy:repeating-linear-gradient(-45deg,#d42a3c 0 6px,#f7fafc 6px 12px);
   --x-candy-soft:repeating-linear-gradient(-45deg,rgba(212,42,60,.62) 0 5px,rgba(247,250,252,.3) 5px 10px)}
@@ -48,22 +50,71 @@ html.navidad{--x-red:#d42a3c;--x-white:#f7fafc;--x-gold:#f6d27a;
 @keyframes xmasTw{0%{opacity:1;filter:brightness(1.15)}55%{opacity:.85}100%{opacity:.35;filter:brightness(.7)}}
 .xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
 
-/* Felicitación: rótulo dorado con un brillo que recorre las letras, frase con energía y vaivén flotante */
-.xmas-greet{position:relative;width:max-content;max-width:100%;margin:0 0 26px;animation:xgFloat 6.5s ease-in-out infinite}
+/* Felicitación. Entrada: el rótulo se escribe en oro con una chispa que hace de pluma; después se dibuja
+   el filete con su estrella y aparece la frase. En reposo: un destello recorre el oro de vez en cuando,
+   cae polvo dorado de las letras y todo flota suavemente. */
+@property --xg-w{syntax:'<percentage>';inherits:false;initial-value:115%}
+.xmas-greet{position:relative;width:max-content;max-width:100%;margin:0 0 30px;animation:xgFloat 8s ease-in-out 2.6s infinite}
 @keyframes xgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.xmas-greet .xg-row{display:flex;align-items:flex-start;gap:4px}
-.xmas-greet .xg-t{margin:0;font:400 clamp(46px,4.6vw,66px)/1.05 'XmasScript',cursive;letter-spacing:.005em;padding:.06em .14em .16em 0;
-  background:linear-gradient(100deg,#b9801f 0%,#f2c868 18%,#fff7dc 30%,#f6d27a 40%,#d39a2c 58%,#f6d27a 76%,#fff1c4 86%,#c98d26 100%) 0 0/260% 100%;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f6d27a;
-  filter:drop-shadow(0 2px 0 rgba(90,52,8,.55)) drop-shadow(0 0 16px rgba(246,210,122,.32));animation:xgShine 6s linear infinite}
-@keyframes xgShine{from{background-position:110% 0}to{background-position:-150% 0}}
-.xmas-greet .xg-row .xd-spark{position:relative;top:auto;right:auto;flex:none;width:54px;height:36px;margin:4px 0 0 -6px}
-.xmas-greet .xg-s{display:flex;align-items:center;gap:12px;margin:2px 0 0;font:600 clamp(16px,1.3vw,19px)/1.35 var(--font-head);letter-spacing:-.005em;color:#e9f5f9}
-.xmas-greet .xg-s b{font-weight:800;color:var(--x-gold);text-shadow:0 0 12px rgba(246,210,122,.45)}
-.xg-bolt{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;
-  background:radial-gradient(circle at 50% 40%,rgba(246,210,122,.24),rgba(246,210,122,.04) 70%);animation:xgPulse 2.6s ease-in-out infinite}
-.xg-bolt svg{width:17px;height:17px;fill:#ffe08a;filter:drop-shadow(0 0 4px rgba(255,214,110,.9))}
-@keyframes xgPulse{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(246,210,122,.7),0 0 9px rgba(246,210,122,.28)}50%{box-shadow:inset 0 0 0 1.5px rgba(255,232,160,1),0 0 22px rgba(246,210,122,.65)}}
+.xmas-greet::before{content:"";position:absolute;z-index:-1;inset:-22% -16% -30% -12%;pointer-events:none;
+  background:radial-gradient(ellipse 58% 52% at 36% 40%,rgba(233,190,104,.12),rgba(233,190,104,.04) 55%,transparent 72%);
+  opacity:0;animation:xgIn 1.6s ease .5s forwards}
+.xmas-greet .xg-row{position:relative;width:max-content;max-width:100%}
+.xmas-greet .xg-t{margin:0;white-space:nowrap;font:400 clamp(62px,6.6vw,108px)/1.02 'XmasScript',cursive;letter-spacing:.005em;padding:.06em .2em .2em .02em;color:#e9c46f;
+  background:linear-gradient(104deg,transparent 42%,rgba(255,250,232,.95) 50%,transparent 58%) 0 0/300% 100% no-repeat,
+    linear-gradient(180deg,#fff4cf 0%,#f2d084 26%,#d6a845 50%,#a8741f 70%,#e7c06c 88%,#f6dc9c 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(66,38,4,.7)) drop-shadow(0 0 20px rgba(236,188,92,.32));
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--xg-w) - 14%),transparent var(--xg-w));mask-image:linear-gradient(90deg,#000 calc(var(--xg-w) - 14%),transparent var(--xg-w));
+  animation:xgWrite 2s cubic-bezier(.5,.05,.35,1) .35s both,xgGlint 7s ease-in-out 2.8s infinite}
+@keyframes xgWrite{from{--xg-w:0%}to{--xg-w:115%}}
+@keyframes xgGlint{0%{background-position:160% 0,0 0}30%,100%{background-position:-60% 0,0 0}}
+/* chispa que escribe: recorre el rótulo y se queda brillando al final */
+.xg-pen{position:absolute;left:0;top:46%;width:0;height:0;pointer-events:none;animation:xgPen 2s cubic-bezier(.5,.05,.35,1) .35s both}
+.xg-pen::before{content:"";position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,250,232,.95) 0,rgba(255,222,140,.55) 22%,rgba(240,180,80,.18) 48%,transparent 70%)}
+.xg-pen svg{position:absolute;left:-21px;top:-21px;width:42px;height:42px;max-width:none;fill:#fffaf0;
+  filter:drop-shadow(0 0 6px #ffe6a6) drop-shadow(0 0 14px rgba(240,190,90,.9));animation:xgPenTw 3.2s ease-in-out 2.4s infinite}
+@keyframes xgPen{0%{left:1%;top:62%;opacity:0}6%{opacity:1}18%{top:30%}32%{top:66%}46%{top:34%}60%{top:62%}74%{top:30%}88%{top:58%}100%{left:94%;top:22%;opacity:1}}
+@keyframes xgPenTw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.55) rotate(45deg);opacity:.55}}
+/* purpurina sobre las letras */
+.xg-glit{position:absolute;inset:0;pointer-events:none}
+.xg-glit svg{position:absolute;max-width:none;width:var(--s);height:var(--s);left:var(--x);top:var(--y);fill:#fff8e1;opacity:0;
+  filter:drop-shadow(0 0 4px rgba(255,236,170,.95));animation:xgGlit var(--d) ease-in-out calc(2.6s + var(--o)) infinite}
+@keyframes xgGlit{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}74%{opacity:1;transform:scale(1) rotate(30deg)}86%{opacity:0;transform:scale(.3) rotate(60deg)}}
+/* polvo de oro */
+.xg-dust{position:absolute;left:-40px;top:-10px;width:calc(100% + 80px);height:calc(100% + 110px);pointer-events:none;z-index:2}
+/* filete con estrella y frase */
+.xmas-greet .xg-s{display:flex;align-items:center;gap:16px;margin:0;padding-left:.2em}
+.xg-rule{display:flex;align-items:center;gap:8px;flex:none}
+.xg-rule i{display:block;width:clamp(40px,4.4vw,72px);height:1px;background:linear-gradient(90deg,transparent,#e3bd6a 60%,#f6dc9c);
+  transform:scaleX(0);transform-origin:left;animation:xgRule .9s cubic-bezier(.3,.7,.2,1) 1.75s forwards}
+.xg-rule svg{flex:none;width:20px;height:20px;max-width:none;fill:#f3d08a;filter:drop-shadow(0 0 5px rgba(243,208,138,.8));
+  transform:scale(0) rotate(-120deg);animation:xgStarIn .7s cubic-bezier(.3,1.6,.5,1) 2.35s forwards,xgStarTw 3.6s ease-in-out 3.1s infinite}
+@keyframes xgRule{to{transform:scaleX(1)}}
+@keyframes xgStarIn{to{transform:scale(1) rotate(0)}}
+@keyframes xgStarTw{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.6;transform:scale(.78) rotate(45deg)}}
+.xg-msg{font:italic 500 clamp(25px,2.3vw,35px)/1.25 'XmasSerif','Cormorant Garamond',Georgia,serif;letter-spacing:.012em;color:#f3e9d4;
+  text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 18px rgba(236,188,92,.18);opacity:0;filter:blur(8px);transform:translateY(6px);animation:xgMsg 1.1s ease 2.05s forwards}
+.xg-msg b{font-weight:600;color:#f4d488;text-shadow:0 0 16px rgba(242,207,127,.6)}
+@keyframes xgMsg{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes xgIn{to{opacity:1}}
+/* la entrada arranca cuando la página ha terminado de cargar (si no, en el móvil iría a saltos) */
+.xmas-greet:not(.is-go),.xmas-greet:not(.is-go)::before,.xmas-greet:not(.is-go) *{animation-play-state:paused!important}
+@media (max-width:520px){
+  .xmas-greet .xg-t{font-size:min(13.6vw,66px)}
+  .xg-pen svg{left:-15px;top:-15px;width:30px;height:30px}
+  .xg-pen::before{left:-12px;top:-12px;width:24px;height:24px}
+  .xmas-greet .xg-s{gap:10px}
+  .xg-msg{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  .xmas-greet,.xmas-greet::before,.xmas-greet .xg-t,.xg-pen,.xg-pen svg,.xg-glit svg,.xg-rule i,.xg-rule svg,.xg-msg{animation:none!important}
+  .xmas-greet::before,.xg-msg{opacity:1;filter:none;transform:none}
+  .xmas-greet .xg-t{-webkit-mask-image:none;mask-image:none}
+  .xg-rule i,.xg-rule svg{transform:none}
+  .xg-pen{left:94%;top:22%}
+}
 
 /* Estrellas que titilan */
 .xd-spark{position:absolute;z-index:3;top:-17px;right:18px;width:60px;height:40px;pointer-events:none;filter:drop-shadow(0 0 5px rgba(246,210,122,.75))}
@@ -136,7 +187,7 @@ html.navidad .sede-group{position:relative}
 html.navidad .sede-group-name{position:relative}
 html.navidad .sede-group-name::after{content:"";position:absolute;left:3px;width:26px;bottom:-7px;height:3px;border-radius:3px;background:#fff4f4;pointer-events:none;
   box-shadow:var(--x-glow);animation:xdHue 7s linear var(--xd-o,0s) infinite;will-change:filter}
-@media (prefers-reduced-motion:reduce){.xmas-greet,.xmas-greet .xg-t,.xg-bolt,.xmas-bulb,.xd-spark use,.xd-neon,html.navidad .sede-group-name::after,.xd-band::before,.xd-ring::after,html.navidad .scroll-line::after,html.navidad .eyebrow::after,html.navidad .main-nav a::before,html.navidad .viewer-tab::before,html.navidad .act::after,html.navidad .text-link::after,html.navidad .sede-route::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.xmas-bulb,.xd-spark use,.xd-neon,html.navidad .sede-group-name::after,.xd-band::before,.xd-ring::after,html.navidad .scroll-line::after,html.navidad .eyebrow::after,html.navidad .main-nav a::before,html.navidad .viewer-tab::before,html.navidad .act::after,html.navidad .text-link::after,html.navidad .sede-route::after{animation:none}}
 @media print{.xmas-lights,.xmas-snow,.xd-spark,.xd-band,.xd-neon{display:none}}`;
   const style = document.createElement('style');
   style.id = 'navidad-css';
@@ -157,11 +208,85 @@ html.navidad .sede-group-name::after{content:"";position:absolute;left:3px;width
   if (heroCopy) {
     const g = document.createElement('div');
     g.className = 'xmas-greet';
-    g.innerHTML = '<div class="xg-row"><p class="xg-t">' + (EN ? 'Happy Holidays!' : '¡Felices Fiestas!') + '</p></div>'
-      + '<p class="xg-s"><span class="xg-bolt" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6z"/></svg></span>'
-      + '<span>' + (EN ? 'Here’s to a <b>2027</b> full of energy' : 'Que <b>2027</b> llegue cargado de energía') + '</span></p>';
-    spark(g.firstElementChild);
+    const star = '<svg viewBox="0 0 100 100" focusable="false"><use href="#xd-star"/></svg>';
+    g.innerHTML = '<div class="xg-row"><p class="xg-t">' + (EN ? 'Happy Holidays!' : '¡Felices Fiestas!') + '</p>'
+      + '<span class="xg-pen" aria-hidden="true">' + star + '</span></div>'
+      + '<p class="xg-s"><span class="xg-rule" aria-hidden="true"><i></i>' + star + '</span>'
+      + '<span class="xg-msg">' + (EN ? 'Here’s to a <b>2027</b> full of energy' : 'Que <b>2027</b> llegue cargado de energía') + '</span></p>';
+    // purpurina: destellos pequeños sobre las letras, cada uno a su ritmo
+    const glit = document.createElement('span');
+    glit.className = 'xg-glit';
+    glit.setAttribute('aria-hidden', 'true');
+    glit.innerHTML = [[9, 20, 13, 4.2, 0], [33, 64, 10, 5.0, -1.6], [52, 14, 14, 4.6, -3.1], [71, 60, 10, 5.4, -0.8]]
+      .map(([x, y, sz, d, o]) => `<svg viewBox="0 0 100 100" style="--x:${x}%;--y:${y}%;--s:${sz}px;--d:${d}s;--o:${o}s"><use href="#xd-star"/></svg>`).join('');
+    g.firstElementChild.appendChild(glit);
     heroCopy.insertBefore(g, heroCopy.firstElementChild);
+
+    // el rótulo va en una sola línea: si no cabe en la columna se reduce lo justo
+    const title = g.querySelector('.xg-t');
+    const fit = () => {
+      title.style.fontSize = '';
+      const room = heroCopy.clientWidth, w = title.scrollWidth;
+      if (w > room) title.style.fontSize = (parseFloat(getComputedStyle(title).fontSize) * room / w * 0.985).toFixed(1) + 'px';
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    let ft = 0;
+    window.addEventListener('resize', () => { clearTimeout(ft); ft = setTimeout(fit, 120); });
+
+    // arranque de la animación de entrada: al terminar de cargar la página y con el navegador libre
+    let went = false;
+    const go = () => { if (went) return; went = true; g.classList.add('is-go'); g.dispatchEvent(new Event('xg-go')); };
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 900 }) : setTimeout(go, 150));
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+    setTimeout(go, 3500);
+
+    // polvo de oro que cae de las letras (se para si no se ve o si se pide menos movimiento)
+    if (!reduceMotion) {
+      const row = g.firstElementChild;
+      const dc = document.createElement('canvas');
+      dc.className = 'xg-dust';
+      dc.setAttribute('aria-hidden', 'true');
+      row.appendChild(dc);
+      const dx = dc.getContext('2d');
+      const dot = document.createElement('canvas');
+      dot.width = dot.height = 32;
+      const dg = dot.getContext('2d'), rg = dg.createRadialGradient(16, 16, 0, 16, 16, 16);
+      rg.addColorStop(0, 'rgba(255,246,214,1)'); rg.addColorStop(0.25, 'rgba(246,210,122,.9)'); rg.addColorStop(1, 'rgba(246,210,122,0)');
+      dg.fillStyle = rg; dg.fillRect(0, 0, 32, 32);
+      let dw = 0, dh = 0, ddpr = 1, motes = [], dlast = 0, draf = 0, seen = true;
+      let t0 = Infinity;   // empieza al terminar de escribirse el rótulo
+      g.addEventListener('xg-go', () => { t0 = performance.now() + 2300; });
+      const size = () => { ddpr = Math.min(window.devicePixelRatio || 1, 2); dw = dc.clientWidth; dh = dc.clientHeight; dc.width = Math.round(dw * ddpr); dc.height = Math.round(dh * ddpr); };
+      size(); window.addEventListener('resize', size);
+      const tick = (now) => {
+        draf = requestAnimationFrame(tick);
+        const dt = Math.min(0.05, (now - (dlast || now)) / 1000); dlast = now;
+        if (now > t0 && motes.length < 46 && Math.random() < dt * 11) {
+          const tw = row.querySelector('.xg-t').offsetWidth;
+          motes.push({ x: 40 + Math.random() * tw * 0.92, y: 10 + row.offsetHeight * (0.35 + Math.random() * 0.5), vx: (Math.random() - 0.5) * 8,
+            vy: 10 + Math.random() * 16, r: 1.4 + Math.random() * 2.6, life: 0, max: 1.8 + Math.random() * 1.8, p: Math.random() * 6.3 });
+        }
+        dx.setTransform(ddpr, 0, 0, ddpr, 0, 0);
+        dx.clearRect(0, 0, dw, dh);
+        dx.globalCompositeOperation = 'lighter';
+        for (let i = motes.length - 1; i >= 0; i--) {
+          const m = motes[i];
+          m.life += dt; if (m.life > m.max) { motes.splice(i, 1); continue; }
+          m.p += dt * 3; m.x += (m.vx + Math.sin(m.p) * 6) * dt; m.y += m.vy * dt;
+          const k = m.life / m.max, a = Math.sin(Math.PI * Math.min(1, k * 1.25)) * (0.55 + 0.45 * Math.abs(Math.sin(m.p * 2.3)));
+          dx.globalAlpha = Math.max(0, a);
+          const d = m.r * 4;
+          dx.drawImage(dot, m.x - d / 2, m.y - d / 2, d, d);
+        }
+        dx.globalAlpha = 1; dx.globalCompositeOperation = 'source-over';
+      };
+      const run = () => { if (!draf && seen && !document.hidden) { dlast = 0; draf = requestAnimationFrame(tick); } };
+      const halt = () => { cancelAnimationFrame(draf); draf = 0; };
+      if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? run() : halt(); }).observe(g);
+      document.addEventListener('visibilitychange', () => (document.hidden ? halt() : run()));
+      run();
+    }
   }
 
   /* ---------- Tarjetas, paneles y botones ---------- */
