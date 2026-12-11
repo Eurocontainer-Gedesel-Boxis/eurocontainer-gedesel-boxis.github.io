@@ -427,7 +427,7 @@ async function main() {
   loader.setDRACOLoader(draco);
   const gltf = await new Promise((resolve, reject) => {
     loader.load(MODEL_URL, resolve, (e) => {
-      if (e.lengthComputable && e.total) stateText.textContent = T('Cargando modelo 3D… ', 'Loading 3D model… ') + Math.round((e.loaded / e.total) * 100) + ' %';
+      if (e.lengthComputable && e.total) stateText.textContent = T('Cargando modelo 3D… ', 'Loading 3D model… ') + Math.min(99, Math.round((e.loaded / e.total) * 100)) + ' %';
     }, reject);
   });
   const T1 = performance.now();
