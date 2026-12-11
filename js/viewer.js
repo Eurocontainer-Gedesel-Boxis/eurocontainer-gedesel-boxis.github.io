@@ -736,10 +736,11 @@ async function main() {
   const glowTex = radialTexture();
   const xmasColors = [0xff4d4d, 0xffd34d, 0x3ee07a, 0x4fb7ff, 0xff8ad8];
   const xmasBulbMats = xmasColors.map((c) => new THREE.MeshBasicMaterial({ color: c }));
-  const xmasGlowMats = xmasColors.map((c) => new THREE.SpriteMaterial({ map: glowTex, color: c, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));   // tamaño de un halo en Points = tamaño en metros / tanHalf
+  const xmasGlowMats = xmasColors.map((c) => new THREE.PointsMaterial({ map: glowTex, color: c, size: 0.75 / tanHalf, sizeAttenuation: true, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }));
   const warmBase = [0xffe4b0, 0xffd08f, 0xfff0d2];
   const warmMats = warmBase.map((c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false }));
-  const warmGlowMats = warmBase.map(() => new THREE.PointsMaterial({ map: glowTex, color: 0xffc469, size: 1.0, sizeAttenuation: true, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const warmGlowMats = warmBase.map(() => new THREE.PointsMaterial({ map: glowTex, color: 0xffc469, size: 0.3 / tanHalf, sizeAttenuation: true, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending }));
   let xmasTreeBox = null, xmasSnow = null, xmasTw = 0;
   if (XMAS) {
     let seed = 20261224;
@@ -766,8 +767,8 @@ async function main() {
       const stem = new THREE.CylinderGeometry(0.005, 0.009, 0.22, 4, 1, true); stem.rotateX(Math.PI / 2); stem.translate(0, 0, 0.11);
       parts.push(stem);
       const q = new THREE.Quaternion(), d = new THREE.Vector3();
-      for (let i = 0; i < 14; i++) {
-        const a = i * 2.39996, t = 0.03 + (i / 13) * 0.17;
+      for (let i = 0; i < 11; i++) {
+        const a = i * 2.39996, t = 0.03 + (i / 10) * 0.17;
         d.set(Math.cos(a), Math.sin(a), 0.62).normalize();
         const g = nd.clone(); g.applyQuaternion(q.setFromUnitVectors(UP, d)); g.translate(0, 0, t);
         parts.push(g);
@@ -792,13 +793,18 @@ async function main() {
 
     /* Luces cálidas: se agrupan por fase de parpadeo y se dibujan juntas (bombilla instanciada + halo en Points) */
     const bulbGeo = new THREE.SphereGeometry(1, 10, 8);
-    const lightSets = new Map();
-    const addLight = (parent, p) => {
-      if (!lightSets.has(parent)) lightSets.set(parent, warmMats.map(() => []));
-      const sets = lightSets.get(parent);
-      sets[sets.flat().length % 3].push(p.clone());
-    };
-    const flushLights = (size = 0.034) => lightSets.forEach((sets, parent) => sets.forEach((pts, k) => {
+    const pending = [];
+    const addLight = (parent, p) => pending.push([parent, p.clone()]);
+    const viewOf = (o) => { while (o && !Object.values(xmasViews).includes(o)) o = o.parent; return o; };
+    const flushLights = (size = 0.034) => {
+      Object.values(xmasViews).forEach((g) => g.updateMatrixWorld(true));
+      const lightSets = new Map();
+      pending.forEach(([parent, p], i) => {
+        const view = viewOf(parent);
+        if (!lightSets.has(view)) lightSets.set(view, warmMats.map(() => []));
+        lightSets.get(view)[i % 3].push(p.applyMatrix4(parent.matrixWorld));
+      });
+      lightSets.forEach((sets, parent) => sets.forEach((pts, k) => {
       if (!pts.length) return;
       const mesh = new THREE.InstancedMesh(bulbGeo, warmMats[k], pts.length);
       pts.forEach((p, i) => mesh.setMatrixAt(i, new THREE.Matrix4().compose(p, new THREE.Quaternion(), V(size, size * 1.25, size))));
@@ -807,6 +813,7 @@ async function main() {
       const glow = new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts), warmGlowMats[k]);
       glow.renderOrder = 5; parent.add(glow);
     }));
+    };
 
     /* Curva con festones entre dos puntos, y ramitas a lo largo de ella */
     const swag = (a, b, n, sag) => {
@@ -858,7 +865,7 @@ async function main() {
     };
 
     /* Bola de Navidad con su casquillo */
-    const ballGeo = new THREE.SphereGeometry(1, 22, 16);
+    const ballGeo = new THREE.SphereGeometry(1, 16, 12);
     const capGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.3, 10);
     const bauble = (parent, p, r, mat) => {
       const b = new THREE.Mesh(ballGeo, mat); b.scale.setScalar(r); b.position.copy(p); b.castShadow = true; parent.add(b);
@@ -898,7 +905,9 @@ async function main() {
     }
     // luces de colores colgando bajo los bordes del tejado y de la torre
     const wireMat = new THREE.LineBasicMaterial({ color: 0x1c262d });
+    const threadMat = new THREE.LineBasicMaterial({ color: 0xd9ad4b });
     let ci = 0;
+    const colorGlow = xmasColors.map(() => []);
     const colorString = (a, b, step = 0.55, sag = 0.12) => {
       const n = Math.max(2, Math.round(a.distanceTo(b) / step));
       ext.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(swag(a, b, n, sag)), wireMat));
@@ -907,7 +916,7 @@ async function main() {
         const k = ci++ % xmasColors.length;
         const bulb = new THREE.Mesh(bulbGeo, xmasBulbMats[k]);
         bulb.scale.set(0.085, 0.115, 0.085); bulb.position.copy(p); ext.add(bulb);
-        const g = new THREE.Sprite(xmasGlowMats[k]); g.scale.set(0.75, 0.75, 1); g.position.copy(p); ext.add(g);
+        colorGlow[k].push(p);
       }
     };
     const yb = roofY + 0.02, ex = shellBox.max.x + 0.05, z0 = towerBox.max.z + 0.05, z1 = shellBox.max.z + 0.05;
@@ -915,6 +924,7 @@ async function main() {
     const ty = towerBox.max.y - 0.02, tx0 = towerBox.min.x - 0.05, tx1 = towerBox.max.x + 0.05, tz0 = towerBox.min.z - 0.05, tz1 = towerBox.max.z + 0.05;
     colorString(V(tx0, ty, tz0), V(tx1, ty, tz0), 0.5); colorString(V(tx1, ty, tz0), V(tx1, ty, tz1), 0.5);
     colorString(V(tx1, ty, tz1), V(tx0, ty, tz1), 0.5); colorString(V(tx0, ty, tz1), V(tx0, ty, tz0), 0.5);
+    colorGlow.forEach((pts, k) => { const g = new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts), xmasGlowMats[k]); g.renderOrder = 5; ext.add(g); });
 
     // corona de abeto con bayas, luces y lazo (mira hacia +z)
     const makeWreath = (R) => {
@@ -1089,7 +1099,7 @@ async function main() {
             const m = a.clone().lerp(b, (k + 0.5) / n); m.y -= sag + 0.2;
             m.add(V(Math.sin(bowRot) * 0.06, 0, Math.cos(bowRot) * 0.06));
             bauble(inn, m, 0.075, baubleMats[k % 2 ? 0 : 1]);
-            inn.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([m.clone().add(V(0, 0.08, 0)), m.clone().add(V(0, 0.2, 0))]), new THREE.LineBasicMaterial({ color: 0xd9ad4b })));
+            inn.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([m.clone().add(V(0, 0.08, 0)), m.clone().add(V(0, 0.2, 0))]), threadMat));
           }
         }
       };
@@ -1122,6 +1132,37 @@ async function main() {
     }
 
     flushLights();
+
+    /* Todo lo que no se mueve se junta en una sola malla por material y los cables en un solo trazo:
+       de cientos de llamadas de dibujo a unas pocas, para que el giro siga fluido en el móvil */
+    const bake = (root) => {
+      root.updateMatrixWorld(true);
+      const meshes = new Map(), lines = new Map(), drop = [];
+      root.traverse((o) => {
+        if (o === root || o.isInstancedMesh || o.isPoints || o.isSprite) return;
+        if (o.isLine) {
+          const pos = o.geometry.attributes.position, v = new THREE.Vector3(), seg = [];
+          for (let i = 0; i < pos.count - 1; i++) {
+            seg.push(v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).clone(), v.fromBufferAttribute(pos, i + 1).applyMatrix4(o.matrixWorld).clone());
+          }
+          if (!lines.has(o.material)) lines.set(o.material, []);
+          lines.get(o.material).push(...seg); drop.push(o); return;
+        }
+        if (!o.isMesh) return;
+        const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+        Object.keys(g.attributes).forEach((k) => { if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); });
+        g.applyMatrix4(o.matrixWorld);
+        if (!meshes.has(o.material)) meshes.set(o.material, []);
+        meshes.get(o.material).push(g); drop.push(o);
+      });
+      drop.forEach((o) => o.parent.remove(o));
+      meshes.forEach((list, mat) => {
+        const m = new THREE.Mesh(mergeGeometries(list), mat);
+        m.castShadow = true; m.receiveShadow = true; root.add(m);
+      });
+      lines.forEach((pts, mat) => root.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), mat)));
+    };
+    Object.values(xmasViews).forEach(bake);
     Object.entries(xmasViews).forEach(([k, g]) => { g.visible = k === 'exterior'; scene.add(g); });
   }
 

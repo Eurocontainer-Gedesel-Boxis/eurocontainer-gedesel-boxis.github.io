@@ -97,8 +97,34 @@ html.navidad .viewer-tab::after{background:var(--x-candy)}
 html.navidad .eyebrow::before{height:3px;background:var(--x-candy)}
 html.navidad .scroll-line{background:var(--x-candy)}
 
-@media (prefers-reduced-motion:reduce){.xmas-bulb,.xd-spark use{animation:none}}
-@media print{.xmas-lights,.xmas-snow,.xd-spark,.xd-band{display:none}}`;
+/* Neón de colores detrás de cada franja roja y blanca: el brillo va pasando por los colores de las luces */
+html.navidad{--x-glow:0 0 3px 1px rgba(255,64,64,.95),0 0 10px 3px rgba(255,64,64,.62),0 0 24px 7px rgba(255,64,64,.3);
+  --x-glow-s:0 0 2px 1px rgba(255,64,64,.9),0 0 7px 2px rgba(255,64,64,.55),0 0 15px 4px rgba(255,64,64,.25)}
+@keyframes xdHue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+.xd-neon,.xd-band::before,html.navidad .scroll-line::after,html.navidad .eyebrow::after,html.navidad .main-nav a::before,html.navidad .viewer-tab::before,
+html.navidad .act::after,html.navidad .text-link::after,html.navidad .sede-route::after,.xd-ring::after{
+  content:"";position:absolute;pointer-events:none;box-shadow:var(--x-glow);animation:xdHue 7s linear var(--xd-o,0s) infinite;will-change:filter}
+.xd-neon{z-index:1;left:0;right:0;top:-3px;height:5px;border-radius:var(--r) var(--r) 0 0}
+.xd-neon--top{top:0;height:3px}
+.xd-band::before{inset:0}
+html.navidad .scroll-line::after{inset:0}
+html.navidad .eyebrow{position:relative}
+html.navidad .eyebrow::after{left:0;top:50%;width:34px;height:3px;margin-top:-1.5px}
+html.navidad .main-nav a::before{left:0;right:100%;bottom:4px;height:3px;transition:right .3s var(--ease)}
+html.navidad .main-nav a:hover::before,html.navidad .main-nav a[aria-current="true"]::before{right:0}
+html.navidad .main-nav .lang-flag::before{display:none}
+html.navidad .viewer-tab::before{left:0;right:0;bottom:-1px;height:3px;transform:scaleX(0);transition:transform .35s var(--ease)}
+html.navidad .viewer-tab[aria-pressed="true"]::before{transform:scaleX(1)}
+html.navidad .act,html.navidad .text-link,html.navidad .sede-route{position:relative}
+html.navidad .act::after,html.navidad .text-link::after,html.navidad .sede-route::after{left:0;right:0;bottom:0;height:2px;box-shadow:var(--x-glow-s);opacity:.75}
+html.navidad .act:hover::after,html.navidad .text-link:hover::after,html.navidad .sede-route:hover::after{opacity:1;box-shadow:var(--x-glow)}
+.xd-ring::after{inset:-1px;border-radius:inherit;box-shadow:var(--x-glow-s);opacity:.6;transition:opacity .25s}
+html.navidad .btn::after{inset:-2px;box-shadow:var(--x-glow);opacity:.95}
+html.navidad .ctl:hover::after,html.navidad .viewer-chips button:hover::after,html.navidad .viewer-chips button[aria-pressed="true"]::after,
+html.navidad .sedes-more summary:hover::after,html.navidad .sedes-more[open] summary::after,html.navidad .vs-btn[aria-current="true"]::after{opacity:1;box-shadow:var(--x-glow)}
+html.navidad .sede-group{position:relative}
+@media (prefers-reduced-motion:reduce){.xmas-bulb,.xd-spark use,.xd-neon,.xd-band::before,.xd-ring::after,html.navidad .scroll-line::after,html.navidad .eyebrow::after,html.navidad .main-nav a::before,html.navidad .viewer-tab::before,html.navidad .act::after,html.navidad .text-link::after,html.navidad .sede-route::after{animation:none}}
+@media print{.xmas-lights,.xmas-snow,.xd-spark,.xd-band,.xd-neon{display:none}}`;
   const style = document.createElement('style');
   style.id = 'navidad-css';
   style.textContent = css;
@@ -127,7 +153,14 @@ html.navidad .scroll-line{background:var(--x-candy)}
   }
 
   /* ---------- Tarjetas, paneles y botones ---------- */
-  document.querySelectorAll('.company, .person').forEach((el) => spark(el));
+  const neon = (host, extra) => {
+    const n = document.createElement('span');
+    n.className = 'xd-neon' + (extra ? ' ' + extra : '');
+    n.setAttribute('aria-hidden', 'true');
+    host.appendChild(n);
+  };
+  document.querySelectorAll('.company, .person').forEach((el) => { neon(el); spark(el); });
+  document.querySelectorAll('.sede-group > summary').forEach((el) => neon(el, 'xd-neon--top'));
   document.querySelectorAll('.btn').forEach((el) => { el.classList.add('xd-ring'); spark(el); });
   document.querySelectorAll('.viewer, .shot, .location-map').forEach((el) => {
     const b = document.createElement('span');
@@ -135,12 +168,21 @@ html.navidad .scroll-line{background:var(--x-candy)}
     b.setAttribute('aria-hidden', 'true');
     el.appendChild(b);
   });
-  const ring = () => document.querySelectorAll('.ctl, .viewer-chips button, .sedes-more summary, .vs-btn').forEach((el) => el.classList.add('xd-ring'));
+  const ring = () => document.querySelectorAll('.ctl, .viewer-chips button, .sedes-more summary, .vs-btn').forEach((el, i) => {
+    el.classList.add('xd-ring');
+    if (!el.style.getPropertyValue('--xd-o')) el.style.setProperty('--xd-o', (-((i * 1.37) % 7)).toFixed(2) + 's');
+  });
   ring();
   // los botones de piezas del visor y el selector de vídeos se crean después: se decoran cuando aparecen
   const watch = document.querySelector('.viewer-chips');
   if (watch) new MutationObserver(ring).observe(watch, { childList: true });
   window.addEventListener('load', ring);
+
+  // cada brillo empieza en un color distinto, como una tira de luces
+  const phase = () => document.querySelectorAll('.company, .person, .sede-group, .xd-band, .eyebrow, .main-nav a, .viewer-tab, .act, .text-link, .sede-route, .xd-ring, .scroll-line')
+    .forEach((el, i) => el.style.setProperty('--xd-o', (-((i * 1.37) % 7)).toFixed(2) + 's'));
+  phase();
+  window.addEventListener('load', phase);
 
   /* ---------- Luces de colores bajo la cabecera y en el pie ---------- */
   const COLORS = ['#ff4d4d', '#ffd34d', '#3ee07a', '#4fb7ff', '#ff8ad8'];
