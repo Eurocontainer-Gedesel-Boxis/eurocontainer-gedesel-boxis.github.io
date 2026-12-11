@@ -255,6 +255,8 @@ h3{font:800 var(--fs-h3)/1.2 var(--font-head);letter-spacing:-.02em}
 .sedes-pop strong{color:#fff;font-weight:600}
 .sedes-pop span{color:var(--ink-2)}
 .company:has(.sedes-more[open]){z-index:30}
+/* La sección que tiene el desplegable abierto pasa por encima de la siguiente (cada sección aísla su apilamiento) */
+section:has(.sedes-more[open]),section.has-pop{z-index:5}
 [data-tilt].is-tilting:has(.sedes-more[open]){transform:none}
 @media (max-width:980px){
   .sedes-pop{position:static;margin-top:10px;box-shadow:none}
