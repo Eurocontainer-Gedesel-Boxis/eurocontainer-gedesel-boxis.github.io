@@ -27,6 +27,16 @@
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f6d27a;filter:drop-shadow(0 0 10px rgba(246,210,122,.28));padding:.08em .1em .12em 0}
 .xmas-greet .xg-s{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
 .xmas-greet .xg-s b{color:#f6d27a;font-weight:700}
+.xmas-lights--foot{top:0}
+html.navidad .btn,html.navidad .ctl{position:relative}
+html.navidad .btn::before,html.navidad .ctl::before,html.navidad .company::before,html.navidad .person::before{content:"";position:absolute;z-index:3;pointer-events:none;
+  left:7px;right:7px;top:-6px;height:10px;border-radius:7px 7px 3px 3px;
+  background:radial-gradient(circle at 6px 6px,#f7fbff 5px,transparent 5.6px) 0 0/13px 10px repeat-x,linear-gradient(#f7fbff,#e2ecf5) 0 5px/100% 5px no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+html.navidad .company::before,html.navidad .person::before{left:16px;right:16px;top:-9px;height:13px;
+  background:radial-gradient(circle at 9px 8px,#f7fbff 7.5px,transparent 8.2px) 0 0/19px 13px repeat-x,linear-gradient(#f7fbff,#e2ecf5) 0 7px/100% 6px no-repeat}
+html.navidad .viewer-tab::after{background:repeating-linear-gradient(-45deg,#e0373d 0 7px,#fff 7px 14px)}
+html.navidad .act:hover,html.navidad .text-link:hover{border-image:repeating-linear-gradient(-45deg,#e0373d 0 6px,#fff 6px 12px) 1}
 @media (prefers-reduced-motion:reduce){.xmas-bulb{animation:none}}
 @media print{.xmas-lights,.xmas-snow{display:none}}`;
   const style = document.createElement('style');
@@ -45,27 +55,31 @@
     heroCopy.insertBefore(p, heroCopy.firstElementChild);
   }
 
-  /* ---------- Luces de colores bajo la cabecera ---------- */
-  const header = document.querySelector('.site-header');
-  if (header) {
-    const strip = document.createElement('div');
-    strip.className = 'xmas-lights';
-    strip.setAttribute('aria-hidden', 'true');
-    header.appendChild(strip);
-    const COLORS = ['#ff4d4d', '#ffd34d', '#3ee07a', '#4fb7ff', '#ff8ad8'];
-    const build = () => {
-      const n = Math.ceil(header.clientWidth / 48) + 1;
-      let html = '';
-      for (let i = 0; i < n; i++) {
-        const d = (1.4 + ((i * 37) % 17) / 10).toFixed(2), o = (-((i * 53) % 29) / 10).toFixed(2);
-        html += `<span class="xmas-bulb" style="left:${24 + i * 48}px;--c:${COLORS[i % COLORS.length]};--d:${d}s;--o:${o}s"></span>`;
-      }
-      strip.innerHTML = html;
-    };
-    build();
-    let t = 0;
-    window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
-  }
+  /* ---------- Luces de colores bajo la cabecera y en el pie ---------- */
+  const COLORS = ['#ff4d4d', '#ffd34d', '#3ee07a', '#4fb7ff', '#ff8ad8'];
+  const strips = [];
+  const addStrip = (host, extra) => {
+    if (!host) return;
+    const s = document.createElement('div');
+    s.className = 'xmas-lights' + (extra ? ' ' + extra : '');
+    s.setAttribute('aria-hidden', 'true');
+    host.appendChild(s);
+    strips.push([host, s]);
+  };
+  addStrip(document.querySelector('.site-header'));
+  addStrip(document.querySelector('.site-footer'), 'xmas-lights--foot');
+  const build = () => strips.forEach(([host, s], k) => {
+    const n = Math.ceil(host.clientWidth / 48) + 1;
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const d = (1.4 + ((i * 37 + k * 11) % 17) / 10).toFixed(2), o = (-((i * 53 + k * 7) % 29) / 10).toFixed(2);
+      html += `<span class="xmas-bulb" style="left:${24 + i * 48}px;--c:${COLORS[(i + k * 2) % COLORS.length]};--d:${d}s;--o:${o}s"></span>`;
+    }
+    s.innerHTML = html;
+  });
+  build();
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
 
   /* ---------- Nieve suave (sin nieve si el sistema pide reducir el movimiento) ---------- */
   if (reduceMotion) return;
