@@ -12,6 +12,9 @@
 <meta property="og:title" content="Eurocontainer · E=Gedesel · BOX Integration Systems">
 <meta property="og:description" content="Ingeniería modular. Soluciones reales. Integración industrial, contenedores y instalaciones eléctricas.">
 <link rel="canonical" href="https://eurocontainer-gedesel-boxis.github.io/">
+<link rel="alternate" hreflang="es" href="https://eurocontainer-gedesel-boxis.github.io/">
+<link rel="alternate" hreflang="en" href="https://eurocontainer-gedesel-boxis.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://eurocontainer-gedesel-boxis.github.io/">
 <meta property="og:url" content="https://eurocontainer-gedesel-boxis.github.io/">
 <meta property="og:site_name" content="Eurocontainer · Gedesel · BOXIS">
 <meta property="og:image" content="https://eurocontainer-gedesel-boxis.github.io/assets/img/og-card.jpg">
@@ -29,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/unidad-eurocontainer.webp">
-<link rel="stylesheet" href="css/styles.css?v=20261210e">
+<link rel="stylesheet" href="css/styles.css?v=20261211a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -257,6 +260,32 @@
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script>document.documentElement.classList.add('js');</script>
+<script>
+/* Estadísticas sin cookies (GoatCounter). ?origen=qr|firma|dossier marca de dónde llega la visita y se quita de la dirección. */
+(function () {
+  var q = new URLSearchParams(location.search), o = q.get('origen');
+  var ref = { qr: 'QR tarjetas', firma: 'Firma de correo', dossier: 'Dossier PDF' }[o] || '';
+  if (o) { q.delete('origen'); var r = q.toString(); history.replaceState(null, '', location.pathname + (r ? '?' + r : '') + location.hash); }
+  window.__gcRef = ref;
+  window.__gcLoaded = function () {
+    if (!window.goatcounter || !window.goatcounter.count) return;
+    window.goatcounter.count({ path: location.pathname, title: document.title, referrer: ref || document.referrer || '' });
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a,button');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var hr = a.getAttribute('href') || '', n = null, m;
+    if ((m = hr.match(/^https?:\/\/(?:www\.)?(eurocontainer\.es|gedesel\.net|boxis\.es)/))) n = 'clic-web-' + m[1];
+    else if (hr.indexOf('tel:') === 0) n = 'clic-telefono';
+    else if (hr.indexOf('mailto:') === 0) n = 'clic-correo';
+    else if (/\.pdf$/.test(hr)) n = 'clic-dossier';
+    else if (a.dataset && a.dataset.contactId) n = 'clic-vcard-' + a.dataset.contactId;
+    else if (a.classList.contains('lang-switch')) n = 'clic-idioma';
+    if (n) window.goatcounter.count({ path: n, title: (a.textContent || '').trim().slice(0, 60), event: true });
+  }, true);
+})();
+</script>
+<script data-goatcounter="https://eurocontainer-gedesel-boxis.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true, "no_events": true}' async src="https://gc.zgo.at/count.js" onload="window.__gcLoaded && window.__gcLoaded()"></script>
 </head>
 <body>
 
@@ -296,6 +325,7 @@
       <a href="#capacidades">Capacidades</a>
       <a href="#galeria">Galería</a>
       <a href="#equipo" class="main-nav-cta">Contacto</a>
+      <a href="/en/" class="lang-switch" lang="en" hreflang="en" aria-label="English version">EN</a>
     </nav>
   </div>
 </header>
@@ -679,10 +709,15 @@
         <img class="footer-logo footer-logo--boxis" src="assets/logos/boxis-color.png" alt="" width="1468" height="511" loading="lazy">
       </a>
     </nav>
+    <p class="footer-meta">
+      <a href="/aviso-legal/">Aviso legal y privacidad</a><span class="footer-dot" aria-hidden="true">·</span>
+      <a href="/assets/dossier/dossier-eurocontainer-gedesel-boxis.pdf" target="_blank" rel="noopener">Dossier de las tres empresas (PDF)</a><span class="footer-dot" aria-hidden="true">·</span>
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    </p>
   </div>
 </footer>
 
-<script src="js/ui.js?v=20261210b" defer></script>
-<script type="module" src="js/viewer.js"></script>
+<script src="js/ui.js?v=20261211a" defer></script>
+<script type="module" src="js/viewer.js?v=20261211a"></script>
 </body>
 </html>
